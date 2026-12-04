@@ -16,7 +16,7 @@
    PICTURE: titolo con trama di cassero e le due O con la foto scelta da Stefano; griglia 4 x 7 di fotografie senza didascalie.
    COLOUR and TYPE: #000, cemento, bianco; Archivo Black espanso per il titolo e i nomi, Space Mono per i dati.
    LAYOUT: foglio 1684 x 2384 (594 x 841 mm), margini 115; menu minimo fisso; scheda a tutto schermo al clic; grana sopra tutto. */
-:root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--g:#7fb58f;--y:#d8b65a;--o:#d98a4e;--r:#d0605a;--n:#8a8580;--acc:#cf231c}
+:root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--g:#7fb58f;--y:#d8b65a;--o:#d98a4e;--r:#d0605a;--n:#8a8580;--acc:#c8ff00}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -84,7 +84,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .cl{position:absolute;right:0;top:8px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;text-align:right}
 .cl button{all:unset;cursor:pointer;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.45;padding:5px 0;border-bottom:1px solid transparent}
 .cl button sup{font:700 10px/1 "Space Mono",monospace;margin-left:5px;vertical-align:top;position:relative;top:-2px}
-.cl button:hover,.cl button[aria-pressed=true]{opacity:1}.cl button[aria-pressed=true]{border-bottom-color:#cf231c;color:#cf231c}
+.cl button:hover,.cl button[aria-pressed=true]{opacity:1}.cl button[aria-pressed=true]{border-bottom-color:#c8ff00;color:#c8ff00}
 .cl button:focus-visible{outline:1px solid #fff;outline-offset:4px}
 .tip{position:absolute;pointer-events:none;width:240px;background:#000;border:1px solid #fff;color:#fff;z-index:3}
 .tip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.08)}
@@ -92,7 +92,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .tip span{display:block;padding:0 10px 9px;font:500 10px/1.3 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
 .sh{margin:0;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.6}
 .st{aspect-ratio:8/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
-.flt .atb{margin-left:auto;color:#cf231c;opacity:1}.flt .atb[aria-pressed=true]{border-bottom-color:#cf231c}
+.flt .atb{margin-left:auto;color:#c8ff00;opacity:1}.flt .atb[aria-pressed=true]{border-bottom-color:#c8ff00}
 .mtt{display:none}
 .ml{position:absolute;white-space:nowrap;line-height:.9;color:#000;font-weight:900;text-transform:uppercase}
 .ml .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
@@ -362,11 +362,11 @@ function draw(){if(!ready||!W)return;setP();const g=cx2;g.clearRect(0,0,W,H);
 g.beginPath();path(sph);g.fillStyle="#0e0e0e";g.fill();
 g.beginPath();path(grat);g.strokeStyle="#1d1d1d";g.lineWidth=DPR;g.stroke();
 const has=new Set(Object.keys(byC).map(c=>EN[c]));
-for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=IT[n]&&IT[n]===sel?"#cf231c":has.has(n)?"#3b3b3b":"#232323";g.fill()}
+for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=IT[n]&&IT[n]===sel?"#c8ff00":has.has(n)?"#3b3b3b":"#232323";g.fill()}
 g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
 g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
 const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
-D.forEach((d,i)=>{const ll=LL[d[0]];if(!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#cf231c")});
+D.forEach((d,i)=>{const ll=LL[d[0]];if(!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#c8ff00")});
 if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/t/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(d[2])} · ${esc(d[5])}</span>`}
 const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
 t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
@@ -494,7 +494,7 @@ function geom(o){const M=MOB(),vw=innerWidth,vh=innerHeight,m=vw*.025,Ht=vh*(M?.
   o.paths=S.map(()=>{const p=document.createElementNS(NS,"path");p.setAttribute("fill-rule","evenodd");o.sv.appendChild(p);return p});
   o.set=p=>{o.p=p;const e=ease(p);
     o.P.forEach((cs,i)=>o.paths[i].setAttribute("d",cs.map(([a,b])=>"M"+a.map((q,k)=>lerp(q[0],b[k][0],e).toFixed(1)+" "+lerp(q[1],b[k][1],e).toFixed(1)).join("L")+"Z").join("")));
-    const c=ease((p-.12)/.6),col=`rgb(${Math.round(207*(1-c))},${Math.round(35*(1-c))},${Math.round(28*(1-c))})`;o.paths.forEach(q=>q.setAttribute("fill",col));
+    const c=ease((p-.12)/.6),col=`rgb(${Math.round(200*(1-c))},${Math.round(255*(1-c))},0)`;o.paths.forEach(q=>q.setAttribute("fill",col));
     const f=ease((p-.08)/.62);o.ph.style.opacity=1-f;o.ov.style.backgroundColor=`rgba(0,0,0,${1-f})`;o.sk.style.opacity=.55*(1-ease(p*4))};
   o.ready=true;return true}
 /* porta p verso un valore, con il tempo lineare: la morbidezza la dà già set() */
