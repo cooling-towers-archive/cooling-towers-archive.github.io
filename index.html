@@ -247,6 +247,13 @@ const D=[
 ["stendal", "Stendal, Arneburg", "Germania", "0 (3 costruite, abbattute)", "150 m (progetto)", "Da verificare", "Delle otto torri previste ne furono costruite tre, alte 150 m, abbattute nel 1994 e nel 1999: oggi a Stendal non ci sono torri.", "Kernkraftwerk Stendal Kühlturm", "50% 35%", "La foto non può ritrarre una torre esistente a Stendal: va riattribuita o tolta dalla raccolta.", [["KKW Stendal, storia del cantiere", "http://www.ycdt.de/kkw-stendal/geschichte.htm"], ["Modern Ruins", "https://www.modernruins.de/index.php/lost-places/industrie-und-gewerbe/kraftwerke/kernkraftwerk-stendal"]]],
 ["blachownia", "Blachownia, Kędzierzyn-Koźle", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale da 3 × 55 MW ritirata nel 2014; presenza delle torri da verificare.", "Elektrownia Blachownia chłodnia kominowa", "50% 45%", "Attribuzione della foto da verificare: torri con pennacchio in paesaggio montano.", [["Global Energy Monitor", "https://www.gem.wiki/Blachownia_Nowa_power_station"]]]
 ];
+/* SCHEDE IN PREPARAZIONE: non vengono mostrate. Quando la foto è in img/<slug>.jpg, spostare la riga dentro D
+   e aggiungere le coordinate in LL (e "Sudafrica":"South Africa" in EN per Komati). */
+const DRAFT=[
+["komati", "Komati, Mpumalanga", "Sudafrica", "[da verificare]", "91 m (300 piedi)", "Abbandonata con riserva", "Centrale a carbone chiusa il 31 ottobre 2022; il programma di riconversione di Eskom prevede anche il riuso delle torri, finora senza esiti concreti.", "Komati power station cooling towers", "50% 50%", "Foto da scegliere su Wikimedia Commons, con licenza libera.", [["Eskom, scheda storica", "https://www.eskom.co.za/heritage/history-in-decades/escom-1953-1962/komati-power-station/"], ["News24, 2022", "https://www.news24.com/fin24/economy/komati-decommissioned-as-power-plant-reaches-end-of-life-20221031"], ["EWN, 2024", "https://ewn.co.za/2024/10/11/how-not-to-shut-down-a-coal-mine-lessons-from-komati-power-plant"]]],
+["lodz-ec2", "Elektrociepłownia EC2, Łódź", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale di cogenerazione chiusa nel 2015; nel 2026 i camini sono stati demoliti e sull'area è previsto un quartiere residenziale. Permanenza della torre da verificare.", "Łódź EC2 chłodnia kominowa", "50% 50%", "Foto prevista: Marian Naworski, Wikimedia Commons; licenza da verificare.", [["Abandoned Spaces", "https://abandonedspaces.com/industry/lodz.html"], ["Spider's Web, ottobre 2026", "https://spidersweb.pl/2026/10/lodz-kominy-wyburzenie.html"]]]
+];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nn=i=>String(i+1).padStart(2,"0");
 const $=id=>document.getElementById(id);
