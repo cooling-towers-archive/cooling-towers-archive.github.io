@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling Towers, riquadro rosso</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/xjd3hiq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brutalista contemporaneo; nero pieno, filetti sottili, testo minimo.
+   IDEA: la tavola A1 di Stefano come muro di getto: titolo in calcestruzzo a vista, fotografie come casseri uguali.
+   PICTURE: titolo con trama di cassero e le due O con la foto scelta da Stefano; griglia 4 x 7 di fotografie senza didascalie.
+   COLOUR and TYPE: #000, cemento, bianco; Archivo Black espanso per il titolo e i nomi, Space Mono per i dati.
+   LAYOUT: foglio 1684 x 2384 (594 x 841 mm), margini 115; menu minimo fisso; scheda a tutto schermo al clic; grana sopra tutto. */
+:root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--g:#7fb58f;--y:#d8b65a;--o:#d98a4e;--r:#d0605a;--n:#8a8580;--acc:#cf231c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;margin:0 auto}
+.board{position:absolute;top:0;left:0;width:1684px;height:2384px;transform-origin:0 0;background:var(--acc);overflow:hidden}
+.meta{position:absolute;left:115px;right:115px;display:flex;justify-content:space-between;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#000}
+.mk{position:absolute;width:26px;height:26px;border-color:rgba(0,0,0,.45);border-style:solid;border-width:0}
+</style>
+<style>
+.halo{position:absolute;pointer-events:none;background:center/cover no-repeat;mix-blend-mode:screen;will-change:transform}
+.h1{left:-420px;top:-760px;width:2500px;height:2000px;background-image:url(img/halo1.jpg);opacity:.3;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 85%);mask:radial-gradient(closest-side,#000 20%,transparent 85%);animation:d1 38s ease-in-out infinite alternate}
+.h2{left:-300px;top:1150px;width:2300px;height:1700px;background-image:url(img/halo2.jpg);opacity:.22;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 85%);mask:radial-gradient(closest-side,#000 20%,transparent 85%);animation:d2 52s ease-in-out infinite alternate}
+@keyframes d1{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(140px,90px) scale(1.12) rotate(8deg)}100%{transform:translate(-120px,160px) scale(1.04) rotate(-6deg)}}
+@keyframes d2{0%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-160px,-120px) scale(1.15)}100%{transform:translate(120px,-40px) scale(1)}}
+</style>
+<div class="stage" id="stage"><div class="board" id="board">
+  <div class="meta" style="top:26px"><span>Tav. 01 — Torri di raffreddamento dismesse</span><button type="button" class="vsw" id="vsw"></button><span>A1 · 594 × 841 mm</span></div>
+
+
+<style>
+.ttl{position:absolute;left:115px;top:118px;margin:0;display:inline-block;white-space:nowrap;line-height:.9;text-transform:uppercase;color:#000}
+.ttl .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.idot{position:absolute;background:#000;border-radius:50%}
+#ii{color:transparent}
+.itw{position:absolute;overflow:visible}
+.fill{position:absolute;pointer-events:none}
+.box{position:absolute;left:0;width:1684px;bottom:0;background:#000;padding:26px 115px 0;display:flex;flex-direction:column;gap:22px}
+.oc{display:inline-block;width:.74em;height:.74em;border-radius:50%;overflow:hidden;flex:none;margin:0 .02em 0 .05em;background:#111}
+.oc img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)}
+</style>
+  <h1 class="ttl" id="ttl" aria-label="Cooling towers"><span>COOL</span><span id="ii">I</span><span>NG TOWERS</span><span class="bl" id="bl"></span></h1>
+  <div class="mtt" id="mtt" aria-hidden="true"><span class="ml" id="m1"><span>COOL</span><span id="mi">I</span><span>NG</span><span class="bl" id="mb1"></span></span><span class="ml" id="m2">TOWERS<span class="bl" id="mb2"></span></span></div>
+  <svg class="itw" id="itw" aria-hidden="true"><path id="itp" fill="#000"/></svg>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.pl{all:unset;position:relative;display:block;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;background:#111;transition:opacity .25s}
+.pl.off{opacity:.1;pointer-events:none}
+.pl img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .3s,transform .6s}
+
+.pl:hover img,.pl:focus-visible img{filter:none}
+.pl::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+.pl .nm{position:absolute;z-index:1;left:14px;right:44px;bottom:12px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);font:700 16px/1.05 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:uppercase}
+.pl .ix{position:absolute;z-index:1;right:14px;bottom:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);font:700 12px/1 "Space Mono",monospace}
+.pl:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+</style>
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:6px 34px}
+.flt button{all:unset;cursor:pointer;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.45;padding:4px 0 6px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.flt button sup{font:700 10px/1 "Space Mono",monospace;margin-left:5px;vertical-align:top;position:relative;top:-2px}
+.flt button:hover{opacity:1}
+.flt button[aria-pressed=true]{opacity:1;border-bottom-color:#fff}
+
+.flt button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.atl{position:relative;aspect-ratio:4/5.25;display:flex;flex-direction:column;gap:14px}
+.atl[hidden],.grid[hidden]{display:none}
+.gw{position:relative;flex:1;min-height:0;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.cl{position:absolute;right:0;top:8px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;text-align:right}
+.cl button{all:unset;cursor:pointer;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.45;padding:5px 0;border-bottom:1px solid transparent}
+.cl button sup{font:700 10px/1 "Space Mono",monospace;margin-left:5px;vertical-align:top;position:relative;top:-2px}
+.cl button:hover,.cl button[aria-pressed=true]{opacity:1}.cl button[aria-pressed=true]{border-bottom-color:#cf231c;color:#cf231c}
+.cl button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.tip{position:absolute;pointer-events:none;width:240px;background:#000;border:1px solid #fff;color:#fff;z-index:3}
+.tip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.tip b{display:block;padding:8px 10px 2px;font:700 13px/1.15 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:uppercase}
+.tip span{display:block;padding:0 10px 9px;font:500 10px/1.3 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.sh{margin:0;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:.6}
+.st{aspect-ratio:8/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+.flt .atb{margin-left:auto;color:#cf231c;opacity:1}.flt .atb[aria-pressed=true]{border-bottom-color:#cf231c}
+.mtt{display:none}
+.ml{position:absolute;white-space:nowrap;line-height:.9;color:#000;font-weight:900;text-transform:uppercase}
+.ml .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+#mi{color:transparent}
+.hbr{display:none}
+/* versione per portatile */
+.lap .stage{width:auto!important;height:auto!important}
+.lap .board{position:relative;width:100%;height:auto;transform:none!important;overflow:clip}
+.lap .box{position:relative;left:auto;width:auto;bottom:auto;top:0!important;gap:18px}
+.lap .flt{position:sticky;top:0;z-index:5;background:#000;margin:0 -28px;padding:18px 28px 12px}
+.lap .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lap .pl .nm{font-size:13px;left:10px;right:30px;bottom:9px}
+.lap .pl .ix{font-size:10px;right:10px;bottom:10px}
+.lap .atl{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1.5fr) max-content minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:32px;row-gap:14px;height:calc(100vh - 92px)}
+.lap .atl[hidden]{display:none}
+.lap .gw{grid-column:1;grid-row:1/3;min-height:0;flex:none}
+.lap .cl{position:static;grid-column:2;grid-row:1/3;flex-direction:column;flex-wrap:nowrap;gap:7px;text-align:left;padding-top:2px;overflow:auto;min-height:0}
+.lap .sh{grid-column:3;grid-row:1}
+.lap .st{grid-column:3;grid-row:2;aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;align-content:start;min-height:0}
+.vsw{all:unset;position:relative;z-index:7;cursor:pointer;display:none;text-decoration:underline;text-underline-offset:3px}
+.wide .vsw{display:inline}
+.wide .meta{z-index:6;pointer-events:none}.wide .meta .vsw{pointer-events:auto}
+.vsw:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* versione smartphone */
+.mob .hbr{display:flex;align-items:center;gap:14px}
+.mob .hb{all:unset;cursor:pointer;width:26px;height:20px;display:flex;flex-direction:column;justify-content:space-between}
+.mob .hb i{display:block;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.mob .hb[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.mob .hb[aria-expanded=true] i:nth-child(2){opacity:0}
+.mob .hb[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mob .hb:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.mob .hbl{font:600 11px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.mob .hbl sup{font:700 9px/1 "Space Mono",monospace;margin-left:4px;vertical-align:top;position:relative;top:-2px}
+.mob .flt:not(.open){display:none}
+.mob .stage{width:auto!important;height:auto!important}
+.mob,.mob body{overscroll-behavior-x:none}
+.mob .board{position:relative;width:100%;height:auto;transform:none!important}
+.mob .ttl{clip-path:inset(50%);pointer-events:none}
+.mob .mtt{display:block}
+.mob .box{position:relative;left:auto;width:auto;bottom:auto;top:0!important;gap:16px}
+.mob .meta{font-size:9px;letter-spacing:.04em}
+.mob .flt{flex-direction:column;flex-wrap:nowrap;gap:2px;padding:4px 0 10px 40px}
+.mob .flt::-webkit-scrollbar{display:none}
+.mob .flt button{font-size:12px;white-space:nowrap;flex:none;align-self:flex-start;padding:8px 0}
+.mob .flt .atb{margin-left:0}
+.mob .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mob .pl .nm{font-size:11px;left:8px;right:26px;bottom:7px}
+.mob .pl .ix{font-size:9px;right:8px;bottom:8px}
+.mob .atl{aspect-ratio:auto;gap:12px}
+.mob .gw{flex:none;aspect-ratio:1}
+.mob .cl{position:static;flex-direction:row;flex-wrap:wrap;gap:2px 16px;text-align:left}
+.mob .cl button{font-size:11px}
+.mob .st{aspect-ratio:8/9;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mob .sh{font-size:11px}
+</style>
+  <div class="box" id="box">
+  <div class="hbr"><button type="button" class="hb" id="hb" aria-expanded="false" aria-controls="flt" aria-label="Menu"><i></i><i></i><i></i></button><span class="hbl" id="hbl">Tutte<sup>28</sup></span></div>
+  <nav class="flt" id="flt" aria-label="Filtra per stato"></nav>
+  <main class="grid" id="grid"></main>
+  <section class="atl" id="atl" hidden aria-label="Atlante delle centrali">
+    <div class="gw"><canvas id="gl" aria-label="Globo con le centrali; trascina per ruotare, rotella per ingrandire"></canvas><div class="tip" id="tip" hidden></div></div>
+    <ol class="cl" id="cl"></ol>
+    <p class="sh" id="sh">Seleziona un paese sul globo o nell'elenco</p>
+    <div class="st" id="st"></div>
+  </section>
+  </div>
+
+    <div class="meta" style="bottom:28px;color:#f2efe9;z-index:2"><span id="cnt">28 siti · 14 paesi</span><span>Stefano Usai · Tesi magistrale · 2026</span></div>
+</div></div>
+
+
+
+<style>
+.lb{position:fixed;inset:0;z-index:30;display:none;background:#000;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.lb.open{display:grid}
+.lb figure{margin:0;display:flex;align-items:center;justify-content:center;padding:40px;min-height:0;border-right:1px solid var(--line)}
+.lb figure img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain}
+.lb .tx{padding:72px 48px 40px 40px;overflow:auto;display:flex;flex-direction:column}
+.lb .ix{font:900 72px/1 'Inter Tight','Helvetica Neue',Arial,sans-serif;letter-spacing:-.05em;color:#fff}
+.lb h3{margin:14px 0 28px;font:700 clamp(30px,3.2vw,52px)/.95 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.lb dl{margin:0 0 24px;font:500 14px/1.4 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
+.lb dl div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.lb dl div:last-child{border-bottom:1px solid var(--line)}
+.lb dt{color:var(--mute);text-transform:uppercase;font-size:12px;letter-spacing:.05em;padding-top:2px}
+.lb dd{margin:0}
+.lb .src{font-size:12px;line-height:1.5;color:var(--mute)}.lb .src a{font:inherit;text-transform:none;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}.lb .src a:hover{color:var(--ink)}
+.lb p{font-size:16px;line-height:1.55;max-width:44ch;margin:0 0 14px}
+.lb .wr{color:var(--o)}
+.lb a{margin-top:auto;color:#fff;font:600 13px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.lb .ctl{position:absolute;bottom:20px;right:24px;display:flex;gap:6px}
+.lb .ctl button{all:unset;width:44px;height:44px;display:grid;place-items:center;color:#fff;font:700 20px "Space Mono",monospace;cursor:pointer}
+.lb .ctl button:focus-visible{outline:1px solid #fff}
+@media(max-width:760px){.lb{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}.lb figure{padding:60px 12px 8px;border:0}.lb figure img{max-height:52vh}.lb .tx{padding:16px 16px 80px}}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr .9s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Scheda della torre">
+  <figure><img id="lbI" alt=""></figure>
+  <div class="tx"><div class="ix" id="lbN"></div><h3 id="lbT"></h3><dl id="lbD"></dl><p id="lbP"></p><p id="lbW" class="wr"></p><p id="lbF" class="src"></p><a id="lbG" href="#" target="_blank" rel="noopener">Altre immagini su Google →</a></div>
+  <div class="ctl"><button type="button" id="lbPv" aria-label="Precedente">←</button><button type="button" id="lbNx" aria-label="Successiva">→</button><button type="button" id="lbX" aria-label="Chiudi">×</button></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+/* schermata di benvenuto: le lettere da legno (Anton) si trasformano una per una, come tracciati, nelle lettere del titolo */
+.intro{position:fixed;inset:0;z-index:60;overflow:hidden;background:#000;cursor:pointer}
+.intro .ph{position:absolute;inset:0;background:center 28%/cover no-repeat url(img/intro.jpg);opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 3.2s cubic-bezier(.2,.6,.2,1)}
+.intro.in .ph{opacity:1;transform:scale(1)}
+.wide .intro .ph{background-image:url(img/intro_pc.jpg);background-position:center 0%;transform-origin:50% 0}
+.intro svg.mo{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html{overscroll-behavior:none}
+#ttl,.ml,#itw{cursor:grab;-webkit-user-select:none;user-select:none}
+.intro .sk{position:absolute;right:18px;bottom:16px;font:600 11px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:.55}
+.intro.go .sk{opacity:0;transition:opacity .3s}
+#ttl,#mtt,#itw{transition:opacity .4s ease}
+.introing #ttl,.introing #mtt,.introing #itw{opacity:0}
+</style>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/countries-50m.js"></script>
+<script src="lib/morph.js"></script>
+<script>
+{
+const C={"Abbandonata":"var(--g)","Abbandonata con riserva":"var(--y)","In attesa di demolizione":"var(--o)","In demolizione":"var(--r)","Da verificare":"var(--n)"};
+// [file, nome, paese, torri, altezza, stato, nota, ricerca, punto focale, avviso]
+const D=[
+["satsop", "Satsop, Washington", "Stati Uniti", "2", "151 m (496 piedi)", "Abbandonata", "Centrale nucleare mai entrata in esercizio (lavori fermi nel 1982); torri conservate nel parco d'impresa, chiuse al pubblico.", "Satsop cooling tower", "50% 40%", "", [["NPR, 2009", "https://www.npr.org/2009/04/30/103648455/power-structures-shape-northwest-landscape"], ["Seattle Times, 1995", "https://archive.seattletimes.com/archive/?date=19950921&slug=2142692"]]],
+["santa-barbara", "Santa Barbara, Cavriglia", "Italia", "2", "80 m", "Abbandonata con riserva", "Torri di Riccardo Morandi; una probabilmente ancora usata dal ciclo combinato.", "torri refrigeranti Santa Barbara Cavriglia Morandi", "55% 60%", "", []],
+["willington", "Willington, Derbyshire", "Regno Unito", "5", "91 m [da verificare]", "Abbandonata", "Abbandonate dal 1999, nessun vincolo di tutela; pianura alluvionale del Trent.", "Willington cooling towers", "62% 55%", "", [["Twentieth Century Society", "https://c20society.org.uk/?p=37153"]]],
+["charleroi", "Centrale IM, Charleroi", "Belgio", "1", "[da misurare]", "Abbandonata", "Chiusa nel 2007; demolizione decisa ma mai eseguita; sulla riva della Sambre.", "Power Plant IM Charleroi cooling tower", "50% 58%", "", []],
+["ratcliffe", "Ratcliffe-on-Soar", "Regno Unito", "8", "114 m", "In attesa di demolizione", "Chiusa il 30 settembre 2024; tutela respinta con certificato di immunità; demolizione affidata a Erith, ma le torri non prima del 2029.", "Ratcliffe-on-Soar cooling towers", "50% 60%", "", [["Uniper, giugno 2026", "https://www.uniper.energy/united-kingdom/news/uniper-signs-up-erith-for-demolition-contract-at-ratcliffe-on-soar-power-station/"], ["IOM3, 2024", "https://iom3.org/resource/last-uk-coal-fired-power-station-closes.html"]]],
+["inota", "Inota, Várpalota", "Ungheria", "3 [da verificare]", "[da verificare]", "Da verificare", "Torri a secco Heller-Forgó; festival e installazioni luminose dal 2023.", "Inotai Erőmű hűtőtorony", "50% 45%", "", []],
+["rancho-seco", "Rancho Seco, California", "Stati Uniti", "2", "130–150 m", "Abbandonata", "Proprietario pubblico; accanto c'è ancora il deposito del combustibile esaurito; lago-parco pubblico.", "Rancho Seco cooling towers", "50% 45%", "", []],
+["bellefonte", "Bellefonte, Alabama", "Stati Uniti", "2", "146–152 m", "Da verificare", "Centrale nucleare mai completata; possibile ritorno all'uso energetico.", "Bellefonte nuclear plant cooling towers", "50% 45%", "", []],
+["tmi2", "Three Mile Island, unità 2", "Stati Uniti", "2", "113 m", "In attesa di demolizione", "Ferme dal 1979; demolizione subordinata alla revisione storica federale.", "Three Mile Island Unit 2 cooling towers", "58% 55%", "", []],
+["zhengzhou", "Centrale di Zhengzhou", "Cina", "2 di 5", "105 m", "Abbandonata", "Tre delle cinque torri, alte 105 m, sono state abbattute il 25 giugno 2024; le due rimaste non hanno vincolo di tutela.", "郑州热电厂 冷却塔", "52% 60%", "", [["Sina / Daxiang News, giugno 2024", "https://finance.sina.cn/2024-06-24/detail-inazvzaz5273637.d.html"]]],
+["bathinda", "Guru Nanak Dev, Bathinda", "India", "4", "120–122 m [da verificare]", "Abbandonata", "Ferma dal 2017-2018; nel 2020 il governo del Punjab ha deciso di conservare le quattro torri per il loro valore storico, senza un vincolo formale; in mezzo alla città.", "Bathinda thermal plant cooling towers", "50% 52%", "", [["Tribune India", "https://www.tribuneindia.com/news/mumbai-firm-all-set-to-get-gndtp-dismantling-work-139954"], ["Hindustan Times, luglio 2020", "https://www.pressreader.com/india/hindustan-times-patiala/20200717/281711206954970"]]],
+["vilvoorde", "Centrale Engie, Vilvoorde", "Belgio", "2", "quasi 80 m", "Abbandonata", "Installazioni del festival Horst; proiezioni fotografiche dal 2026.", "Vilvoorde koeltorens", "55% 40%", "", []],
+["pietrafitta", "Pietrafitta, Piegaro", "Italia", "[da verificare]", "[da verificare]", "Da verificare", "Gruppi a lignite fermi dal 2000; tipo di torre da verificare.", "Pietrafitta centrale torre di raffreddamento", "50% 22%", "", []],
+["west-burton", "West Burton A", "Regno Unito", "8", "107 m", "In demolizione", "Ferma dal marzo 2023; sgombero del sito da concludere entro il 2028; date dell'abbattimento delle torri da verificare.", "West Burton cooling towers", "50% 50%", "", [["Twentieth Century Society", "https://c20society.org.uk/?p=37151"]]],
+["fiddlers-ferry", "Fiddlers Ferry", "Regno Unito", "4 di 8", "114 m", "In demolizione", "Le quattro torri a nord sono state abbattute il 3 dicembre 2023; le ultime quattro devono cadere entro la fine del 2026.", "Fiddlers Ferry cooling towers", "50% 30%", "", [["Place North West", "https://www.placenorthwest.co.uk/peel-picks-dsm-for-next-wave-of-fiddlers-ferry-clearance/"], ["Twentieth Century Society", "https://c20society.org.uk/cooling-towers/fiddlers-ferry"]]],
+["heyden", "Heyden, Petershagen", "Germania", "1", "136 m", "In demolizione", "Smantellamento iniziato nell'autunno 2026; il brillamento della torre è previsto per gennaio 2027.", "Kraftwerk Heyden Kühlturm", "50% 30%", "", [["Petershäger Anzeiger, 2026", "https://www.petershaeger-anzeiger.de/petershagen/kraftwerk-heyden-wird-abgerissen-diese-sprengungen-sind-geplant/"], ["Mindener Tageblatt", "https://www.mt.de/lokales/petershagen/Tausende-Tonnen-schwer-136-Meter-hoch-Kuehlturm-des-Kraftwerks-Lahde-wird-bis-2029-gesprengt-24240187.html"]]],
+["melnik", "Mělník III", "Repubblica Ceca", "[da verificare]", "[da verificare]", "Da verificare", "Chiusa nel 2021; demolizioni annunciate.", "Elektrárna Mělník chladicí věž", "50% 18%", "", []],
+["erevan", "Centrale termoelettrica, Erevan", "Armenia", "4", "[da verificare]", "Abbandonata con riserva", "Abbandonata dal 2010; due delle sei torri originarie smontate nel 2011-2012.", "Yerevan thermal power plant cooling towers", "50% 55%", "", []],
+["azomures", "Azomureș, Târgu Mureș", "Romania", "2 (in uso nel 2023)", "55 m", "Da verificare", "La torre dismessa è stata abbattuta il 28 settembre 2023; le due rimaste, alte 55 m, risultavano ancora in funzione. Il caso va riconsiderato.", "Azomureș turn de răcire", "50% 50%", "Foto da controllare: potrebbe ritrarre la torre abbattuta.", [["Economica.net, settembre 2023", "https://www.economica.net/?p=693095"], ["G4Media, settembre 2023", "https://www.g4media.ro/video-un-turn-de-racire-de-la-azomures-demolat-prin-implozie-au-fost-folosite-circa-60-de-kilograme-de-explozibil.html"]]],
+["grozavesti", "Grozăvești, Bucarest", "Romania", "[da verificare]", "[da verificare]", "In attesa di demolizione", "ELCEN attende i permessi per demolire integralmente gli impianti esistenti e costruire il «Cartierul Energiei».", "CET Grozăvești turnuri de răcire", "50% 62%", "", [["Economica.net", "https://www.economica.net/?p=960168"]]],
+["zimmer", "Zimmer, Ohio", "Stati Uniti", "1", "[da verificare]", "Da verificare", "Centrale chiusa nel 2022; stato della torre da verificare.", "Zimmer power station cooling tower", "50% 30%", "", []],
+["chernobyl", "Černobyl', unità 5 e 6", "Ucraina", "2 (incompiute)", "150 m [fonte non istituzionale]", "Abbandonata", "Zona di esclusione: inaccessibile, ma molto fotografata.", "Chernobyl unit 5 cooling tower", "58% 55%", "", []],
+["zabrze", "Elektrociepłownia Zabrze", "Polonia", "1", "[da verificare]", "Abbandonata con riserva", "Centrale storica ceduta al comune nel 2022, oggi di Grupa Arche; il procedimento di tutela comprende la torre.", "EC Zabrze chłodnia kominowa", "50% 15%", "", []],
+["perry", "Perry, unità 2, Ohio", "Stati Uniti", "1 (mai usata)", "157 m", "Abbandonata con riserva", "Gemella di una torre in esercizio, dentro una centrale nucleare attiva: fotografabile solo dall'esterno.", "Perry nuclear plant idle cooling tower", "50% 58%", "", [["CLUI", "https://clui.org/ludb/site/perry-nuclear-power-plant"], ["Wikipedia", "https://www.Wikipedia.org/wiki/Perry_Nuclear_Power_Plant"]]],
+["novaky", "Nováky", "Slovacchia", "[da verificare]", "[da verificare]", "Da verificare", "Ultima turbina ferma il 20 dicembre 2023; area destinata a fotovoltaico e trattamento rifiuti.", "Elektráreň Nováky chladiaca veža", "50% 55%", "", []],
+["vojany", "Vojany", "Slovacchia", "[da verificare]", "[da verificare]", "Da verificare", "Chiusa il 26 marzo 2024; area in attesa di bonifica.", "Elektráreň Vojany chladiace veže", "50% 58%", "", []],
+["stendal", "Stendal, Arneburg", "Germania", "0 (3 costruite, abbattute)", "150 m (progetto)", "Da verificare", "Delle otto torri previste ne furono costruite tre, alte 150 m, abbattute nel 1994 e nel 1999: oggi a Stendal non ci sono torri.", "Kernkraftwerk Stendal Kühlturm", "50% 35%", "La foto non può ritrarre una torre esistente a Stendal: va riattribuita o tolta dalla raccolta.", [["KKW Stendal, storia del cantiere", "http://www.ycdt.de/kkw-stendal/geschichte.htm"], ["Modern Ruins", "https://www.modernruins.de/index.php/lost-places/industrie-und-gewerbe/kraftwerke/kernkraftwerk-stendal"]]],
+["blachownia", "Blachownia, Kędzierzyn-Koźle", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale da 3 × 55 MW ritirata nel 2014; presenza delle torri da verificare.", "Elektrownia Blachownia chłodnia kominowa", "50% 45%", "Attribuzione della foto da verificare: torri con pennacchio in paesaggio montano.", [["Global Energy Monitor", "https://www.gem.wiki/Blachownia_Nowa_power_station"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nn=i=>String(i+1).padStart(2,"0");
+const $=id=>document.getElementById(id);
+let f="Tutte",cur=0,s=1;
+
+/* titolo a tutta larghezza: grottesco nero a spaziatura stretta, come il poster di riferimento */
+const ttl=$("ttl"),W=1684,bd=$("board");
+/* lettere a contatto; il nero della C e della S coincide con i bordi del riquadro, che sale di poco
+   oltre la linea di base per assorbire le pance delle lettere tonde; la I riceve il suo punto */
+const FAM="'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif",LS=-.085,WS=.02,X0=0,Y0=84,T="COOLING TOWERS";
+const cv=document.createElement("canvas").getContext("2d");
+/* misura dell'inchiostro reale; la spaziatura si aggiunge a mano perché Safari non la applica nel canvas */
+function meas(txt,fs,sp){cv.font=`900 ${fs}px ${FAM}`;try{cv.letterSpacing="0px";cv.wordSpacing="0px"}catch(e){}const m=cv.measureText(txt),n=[...txt].length,w=(txt.match(/ /g)||[]).length;
+return{l:-m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight+(sp?LS*fs*(n-1)+WS*fs*w:0),a:m.actualBoundingBoxAscent}}
+/* Satsop, torre WNP-5: alta 496 piedi, base 440, strozzatura 260, bocca 280 */
+const SH=496,SB=440,ST=260,SM=280,GI=.035;
+function marginI(fs){const I=meas("I",fs,0);cv.font=`900 ${fs}px ${FAM}`;try{cv.letterSpacing="0px"}catch(e){}const adv=cv.measureText("I").width;return((SB/SH)*I.a+2*GI*fs-adv)/2}
+const MQ=matchMedia("(max-width:719px)"),MOB=()=>MQ.matches;
+/* versione per computer portatile (MacBook): schermo largo, a meno che si sia scelto di vedere la tavola A1 */
+const A1=()=>{try{return sessionStorage.getItem("ctA1")==="1"}catch(e){return false}},LAP=()=>!MOB()&&innerWidth>=1000&&!A1();
+/* la I come torre di Satsop: iperboloide a una falda con le proporzioni reali */
+function towerI(cx,base,H,down){const S=H/SH,a=ST/2*S,rb=SB/2*S,kb=Math.sqrt((rb/a)**2-1),kt=Math.sqrt(((SM/2*S)/a)**2-1),c=H/(kb+kt),zt=kb*c,N=60,L=[],R=[];
+for(let k=0;k<=N;k++){const z=H*k/N,r=a*Math.sqrt(1+((z-zt)/c)**2);L.push([cx-r,base-z]);R.push([cx+r,base-z])}
+const pts=[[cx-rb,base+down],...L,...R.reverse(),[cx+rb,base+down]],minx=cx-rb-2,miny=base-H-2;
+Object.assign($("itw").style,{left:minx+"px",top:miny+"px",width:(2*rb+4)+"px",height:(H+down+4)+"px"});
+$("itp").setAttribute("d","M"+pts.map(([x,y])=>`${(x-minx).toFixed(2)},${(y-miny).toFixed(2)}`).join("L")+"Z")}
+function fitTitle(){const M=MOB(),LP=LAP();document.documentElement.classList.toggle("mob",M);document.documentElement.classList.toggle("lap",LP);document.documentElement.classList.toggle("wide",!M);const metas=document.querySelectorAll(".meta");
+if(M){/* smartphone: COOLING sopra, TOWERS sotto, ogni riga larga quanto lo schermo */
+const BW=bd.clientWidth,Y0m=Math.round(BW*.11),m1=$("m1"),m2=$("m2");
+let m=meas("COOLING",100,1);const mi=marginI(100)/100,f1=100*BW/(m.r-m.l+2*mi*100);m=meas("COOLING",f1,1);$("mi").style.margin="0 "+mi+"em";
+Object.assign(m1.style,{fontFamily:FAM,letterSpacing:LS+"em",fontSize:f1+"px",left:-m.l+"px",top:"0px"});
+const I=meas("I",f1,0),t1=Y0m-($("mb1").offsetTop-I.a);m1.style.top=t1+"px";const b1=t1+$("mb1").offsetTop;
+let n=meas("TOWERS",100,1);const f2=100*BW/(n.r-n.l);n=meas("TOWERS",f2,1);
+Object.assign(m2.style,{fontFamily:FAM,letterSpacing:LS+"em",fontSize:f2+"px",left:-n.l+"px",top:"0px"});
+const Tm=meas("T",f2,0),t2=b1-.012*f1-($("mb2").offsetTop-Tm.a);m2.style.top=t2+"px";const b2=t2+$("mb2").offsetTop;
+towerI(-m.l+$("mi").offsetLeft+(I.l+I.r)/2,b1,I.a,0);
+bd.style.paddingTop=Math.round(b2-.06*f2)+"px";$("box").style.padding="18px 16px 64px";
+metas.forEach(e=>{e.style.left=e.style.right="16px"});metas[0].style.top="14px";return}
+if(LP){/* portatile: titolo da bordo a bordo dello schermo, testata alta circa un quinto della finestra */
+const BW=bd.clientWidth,Y0l=Math.round(BW*.038),PD=28;
+let m=meas(T,100,1);const mi=marginI(100)/100,fs=100*BW/(m.r-m.l+2*mi*100);m=meas(T,fs,1);$("ii").style.margin="0 "+mi+"em";
+Object.assign(ttl.style,{fontFamily:FAM,fontWeight:900,letterSpacing:LS+"em",wordSpacing:WS+"em",paddingRight:"0",fontSize:fs+"px",left:(-m.l)+"px",top:"0px"});
+const I=meas("I",fs,0),shift=Y0l-($("bl").offsetTop-I.a);ttl.style.top=shift+"px";
+const base=shift+$("bl").offsetTop;towerI(-m.l+$("ii").offsetLeft+(I.l+I.r)/2,base,I.a,.08*fs);
+bd.style.paddingTop=Math.round(base-.06*fs)+"px";$("box").style.padding=`0 ${PD}px 64px`;
+metas.forEach(e=>{e.style.left=e.style.right=PD+"px"});metas[0].style.top=Math.round(BW*.009)+"px";return}
+bd.style.paddingTop="";metas[0].style.top="26px";
+let m=meas(T,100,1);const mi=marginI(100)/100;const fs=100*W/(m.r-m.l+2*mi*100);m=meas(T,fs,1);$("ii").style.margin="0 "+mi+"em";
+Object.assign(ttl.style,{fontFamily:FAM,fontWeight:900,letterSpacing:LS+"em",wordSpacing:WS+"em",paddingRight:"0",fontSize:fs+"px",left:(X0-m.l)+"px",top:"0px"});
+const I=meas("I",fs,0),capTop=$("bl").offsetTop-I.a;
+const shift=Y0-capTop;ttl.style.top=shift+"px";
+const base=shift+$("bl").offsetTop,H=I.a,cx=X0-m.l+$("ii").offsetLeft+(I.l+I.r)/2;
+towerI(cx,base,H,.08*fs);
+const boxTop=Math.round(base-.06*fs);$("box").style.top=boxTop+"px";
+/* foto: griglia 4×7 in 4:3 con margine uguale ai lati e sul fondo, che riempie il foglio */
+const fh=$("flt").offsetHeight,avail=2384-boxTop-26-fh-22,p=Math.max(16,(1.3125*1684-avail)/1.625);
+$("box").style.padding=`26px ${p}px ${p}px`;metas.forEach(e=>{e.style.left=e.style.right=p+"px"});}
+fitTitle();document.fonts&&document.fonts.ready.then(fitTitle);
+/* passaggio fra la versione schermo e la tavola A1 */
+$("vsw").textContent=A1()?"Torna alla versione schermo":"Vedi la tavola A1";
+$("vsw").addEventListener("click",()=>{try{sessionStorage.setItem("ctA1",A1()?"0":"1")}catch(e){}location.reload()});
+try{document.fonts.load("900 100px 'Inter Tight'").then(fitTitle)}catch(e){}
+
+/* tavole: tutte 4:3, inquadratura centrata sul soggetto */
+$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
+$("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
+
+/* categorie e atlante */
+const states=["Tutte",...Object.keys(C)];
+$("flt").innerHTML=states.map(st=>{const n=st==="Tutte"?D.length:D.filter(d=>d[5]===st).length;return `<button type="button" data-s="${esc(st)}" aria-pressed="${st===f}">${esc(st)}<sup>${n}</sup></button>`}).join("")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false">Atlante<sup>14</sup></button>`;
+$("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
+const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
+function setMode(v){f=v;const b=[...$("flt").children].find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=b.innerHTML;menuClose();for(const x of $("flt").children)x.setAttribute("aria-pressed",x.dataset.s===f);
+const A=f==="__atl";$("grid").hidden=A;$("atl").hidden=!A;
+if(A){Atlas.show();if(LAP()){const y=$("box").getBoundingClientRect().top+scrollY;if(scrollY<y-2)scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}Atlas.hide();
+for(const p of $("grid").querySelectorAll(".pl"))p.classList.toggle("off",f!=="Tutte"&&D[+p.dataset.i][5]!==f);
+$("cnt").textContent=f==="Tutte"?"28 siti · 14 paesi":`${D.filter(d=>d[5]===f).length} siti · ${f}`}
+/* cronologia: atlante, paese e scheda diventano passi, così il gesto indietro del telefono li richiude */
+const HS=()=>history.state||{};
+$("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.s;
+if(v==="__atl"){if(f!=="__atl")history.pushState({atl:1},"")}else if(HS().atl)history.replaceState({},"");setMode(v)});
+
+/* atlante: globo ortografico, una torre per ogni centrale */
+const Atlas=(()=>{
+const LL={satsop:[-123.47,46.96],"santa-barbara":[11.46,43.55],willington:[-1.55,52.85],charleroi:[4.39,50.42],ratcliffe:[-1.26,52.87],inota:[18.16,47.2],"rancho-seco":[-121.12,38.34],bellefonte:[-85.93,34.71],tmi2:[-76.72,40.15],zhengzhou:[113.55,34.8],bathinda:[74.96,30.22],vilvoorde:[4.44,50.93],pietrafitta:[12.07,43.0],"west-burton":[-0.81,53.36],"fiddlers-ferry":[-2.69,53.37],heyden:[8.99,52.39],melnik:[14.42,50.42],erevan:[44.49,40.14],azomures:[24.52,46.53],grozavesti:[26.06,44.44],zimmer:[-84.23,38.87],chernobyl:[30.1,51.39],zabrze:[18.78,50.32],perry:[-81.14,41.8],novaky:[18.53,48.7],vojany:[22.0,48.56],stendal:[11.99,52.67],blachownia:[18.27,50.36]};
+const EN={"Stati Uniti":"United States of America","Regno Unito":"United Kingdom","Italia":"Italy","Belgio":"Belgium","Ungheria":"Hungary","Cina":"China","India":"India","Germania":"Germany","Repubblica Ceca":"Czechia","Armenia":"Armenia","Romania":"Romania","Ucraina":"Ukraine","Polonia":"Poland","Slovacchia":"Slovakia"};
+const IT=Object.fromEntries(Object.entries(EN).map(([a,b])=>[b,a]));
+const byC={};D.forEach((d,i)=>{(byC[d[2]]=byC[d[2]]||[]).push(i)});
+const order=Object.keys(byC).sort((a,b)=>byC[b].length-byC[a].length||a.localeCompare(b,"it"));
+const cv=$("gl"),cx2=cv.getContext("2d"),DPR=2,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* profilo della torre di Satsop, normalizzato sull'altezza */
+const prof=(()=>{const a=130/496,rb=220/496,rt=140/496,kb=Math.sqrt((rb/a)**2-1),kt=Math.sqrt((rt/a)**2-1),c=1/(kb+kt),zt=kb*c,o=[];for(let j=0;j<=16;j++){const z=j/16;o.push([z,a*Math.sqrt(1+((z-zt)/c)**2)])}return o})();
+let feats=[],mesh=null,ready=false,W=0,H=0,R=0,X=0,Y=0,rot=[-12,-38,0],k=1,sel=null,hov=-1,on=false,raf=0,idle=0,tw=null,drag=null;
+const proj=d3.geoOrthographic().clipAngle(90).precision(.3),path=d3.geoPath(proj,cx2),grat=d3.geoGraticule10(),sph={type:"Sphere"};
+(window.WORLD?Promise.resolve(window.WORLD):fetch("lib/countries-50m.json").then(r=>r.json())).then(t=>{feats=topojson.feature(t,t.objects.countries).features;mesh=topojson.mesh(t,t.objects.countries,(a,b)=>a!==b);ready=true;size();draw()});
+$("cl").innerHTML=order.map(c=>`<li><button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${byC[c].length}</sup></button></li>`).join("");
+$("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;sel===c?pick(null):pick(c)});
+$("st").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
+function size(){const r=cv.parentElement;W=r.offsetWidth*DPR;H=r.offsetHeight*DPR;cv.width=W;cv.height=H;if(MOB()||LAP()){R=Math.min(W,H)/2*.9;X=W/2}else{R=Math.min(H/2,W*.4)*.94;X=W*.41}Y=H/2}
+function setP(){proj.scale(R*k).translate([X,Y]).rotate(rot)}
+function tower(x,y,h,fill){const g=cx2;g.beginPath();prof.forEach(([z,r],j)=>{const px=x-r*h,py=y-z*h;j?g.lineTo(px,py):g.moveTo(px,py)});for(let j=prof.length-1;j>=0;j--){const[z,r]=prof[j];g.lineTo(x+r*h,y-z*h)}g.closePath();g.fillStyle=fill;g.fill()}
+function vis(ll){return d3.geoDistance(ll,[-rot[0],-rot[1]])<Math.PI/2-.015}
+function draw(){if(!ready||!W)return;setP();const g=cx2;g.clearRect(0,0,W,H);
+g.beginPath();path(sph);g.fillStyle="#0e0e0e";g.fill();
+g.beginPath();path(grat);g.strokeStyle="#1d1d1d";g.lineWidth=DPR;g.stroke();
+const has=new Set(Object.keys(byC).map(c=>EN[c]));
+for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=IT[n]&&IT[n]===sel?"#cf231c":has.has(n)?"#3b3b3b":"#232323";g.fill()}
+g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
+g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
+const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
+D.forEach((d,i)=>{const ll=LL[d[0]];if(!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#cf231c")});
+if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(d[2])} · ${esc(d[5])}</span>`}
+const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
+t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
+function loop(ts){raf=0;if(!on)return;if(tw){const u=Math.min(1,(ts-tw.t0)/tw.d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
+else if(!RM&&!sel&&!drag&&ts-idle>2500){rot[0]+=.06}
+draw();raf=requestAnimationFrame(loop)}
+function go(ll,k1,d=1300){tw={ip:d3.geoInterpolate([-rot[0],-rot[1]],ll),k0:k,k1,t0:performance.now(),d:RM?1:d}}
+function pick(c){const h=HS();if(c){h.c?history.replaceState({atl:1,c},""):history.pushState({atl:1,c},"")}else if(h.c){history.back();return}pick0(c)}
+function pick0(c){sel=c;for(const b of $("cl").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.c===c);
+const idx=c?byC[c]:[];
+$("sh").textContent=c?`${c} · ${idx.length} ${idx.length===1?"centrale":"centrali"}`:"Seleziona un paese sul globo o nell'elenco";
+$("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
+$("cnt").textContent=c?`${idx.length} siti · ${c}`:"28 siti · 14 paesi";
+if(!c){go([-rot[0],-rot[1]],1,900);return}
+const ft=feats.find(x=>x.properties.name===EN[c]);let ctr,rho;
+if(c==="Stati Uniti"){ctr=[-98,39];rho=.42}else{ctr=d3.geoCentroid(ft);rho=.02;const pts=[...idx.map(i=>LL[D[i][0]])];
+const walk=a=>typeof a[0]==="number"?pts.push(a):a.forEach(walk);
+let big=ft.geometry.coordinates;if(ft.geometry.type==="MultiPolygon")big=big.reduce((m,p)=>d3.geoArea({type:"Polygon",coordinates:p})>d3.geoArea({type:"Polygon",coordinates:m})?p:m);walk(big);
+for(const p of pts)rho=Math.max(rho,d3.geoDistance(ctr,p))}
+go(ctr,Math.max(1,Math.min(16,(Math.min(W,H)*.36)/(R*Math.sin(rho)))))}
+function at(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+function hit(p){const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));let best=-1,bd=1e9;D.forEach((d,i)=>{const ll=LL[d[0]];if(!vis(ll))return;const[x,y]=proj(ll);const dx=p[0]-x,dy=p[1]-(y-h*.45),dd=dx*dx+dy*dy;if(Math.abs(dx)<h*.55&&Math.abs(dy)<h*.6&&dd<bd){bd=dd;best=i}});return best}
+const ptr=new Map();let pinch=null;const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),clampK=v=>Math.max(1,Math.min(16,v));
+cv.addEventListener("pointerdown",e=>{const p=at(e);ptr.set(e.pointerId,p);cv.setPointerCapture(e.pointerId);idle=performance.now();
+if(ptr.size===2){const[q1,q2]=[...ptr.values()];pinch={d:dist(q1,q2),k};drag=null;tw=null}else if(ptr.size===1)drag={p,r:rot.slice(),m:false}});
+cv.addEventListener("pointermove",e=>{const p=at(e);if(ptr.has(e.pointerId))ptr.set(e.pointerId,p);
+if(pinch&&ptr.size>=2){const[q1,q2]=[...ptr.values()];k=clampK(pinch.k*dist(q1,q2)/pinch.d);idle=performance.now();return}
+if(drag){const dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];if(Math.abs(dx)+Math.abs(dy)>6*DPR)drag.m=true;if(drag.m){tw=null;const sv=57.3/(R*k);rot=[drag.r[0]+dx*sv,Math.max(-85,Math.min(85,drag.r[1]-dy*sv)),0];cv.style.cursor="grabbing"}}
+else if(e.pointerType==="mouse"){const h=hit(p);if(h!==hov){hov=h;cv.style.cursor=h>=0?"pointer":"grab"}}});
+const up=e=>{ptr.delete(e.pointerId);if(pinch){if(ptr.size<2)pinch=null;drag=null;return}const d=drag;drag=null;cv.style.cursor="grab";idle=performance.now();if(e.type==="pointercancel"||!d||d.m)return;const p=at(e),h=hit(p);if(h>=0){open(h);return}
+const ll=proj.invert(p);if(!ll||d3.geoDistance(ll,[-rot[0],-rot[1]])>Math.PI/2){pick(null);return}
+const ft=feats.find(x=>d3.geoContains(x,ll)),c=ft&&IT[ft.properties.name];if(c&&byC[c])pick(c===sel?null:c);else if(sel)pick(null)};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("pointerleave",()=>{if(!drag){hov=-1}});
+/* trackpad: pizzicare ingrandisce, due dita girano il globo; la rotella del mouse ingrandisce */
+cv.addEventListener("wheel",e=>{e.preventDefault();tw=null;idle=performance.now();
+  const pad=e.ctrlKey||e.deltaX!==0||(e.deltaMode===0&&!Number.isInteger(e.deltaY))||(e.deltaMode===0&&Math.abs(e.deltaY)<40);
+  if(e.ctrlKey){k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.012)));return}
+  if(pad){const sv=57.3/(R*k)*DPR;rot=[rot[0]-e.deltaX*sv,Math.max(-85,Math.min(85,rot[1]+e.deltaY*sv)),0];return}
+  k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.0015)))},{passive:false});
+return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);idle=performance.now()-3000;if(!raf)raf=requestAnimationFrame(loop);$("cnt").textContent=sel?$("cnt").textContent:"28 siti · 14 paesi"},hide(){on=false;if(raf)cancelAnimationFrame(raf);raf=0}};
+})();
+
+/* scheda */
+const lb=$("lb");
+function open(i){cur=(i+D.length)%D.length;const d=D[cur];$("lbI").src=`img/${d[0]}.jpg`;$("lbI").alt=d[1];$("lbN").textContent=nn(cur);$("lbT").textContent=d[1];
+$("lbD").innerHTML=[["Paese",esc(d[2])],["Torri",esc(d[3])],["Altezza",esc(d[4])],["Stato",`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(d[5])}`]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del 4 dicembre 2026":"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");$("lbX").focus()}
+const close=()=>{if(HS().lb)history.back();else lb.classList.remove("open")};
+addEventListener("popstate",e=>{const h=e.state||{};if(!h.lb)lb.classList.remove("open");menuClose();
+const inA=f==="__atl";if(h.atl&&!inA)setMode("__atl");if(!h.atl&&inA)setMode("Tutte");if(h.atl)Atlas.pick0(h.c||null)});
+/* smartphone: trascinare da sinistra a destra torna indietro (il bordo estremo resta al gesto del sistema) */
+let sw=null;
+function back(){if($("flt").classList.contains("open")){menuClose();return}const h=HS();if(h.lb||h.atl){history.back();return}
+if(lb.classList.contains("open"))lb.classList.remove("open");else if(f==="__atl")setMode("Tutte")}
+const canBack=()=>$("flt").classList.contains("open")||lb.classList.contains("open")||f==="__atl";
+/* trackpad: due dita verso destra tornano indietro, come lo scorrimento sul telefono */
+let wx=0,wT=0,wDone=false;
+addEventListener("wheel",e=>{if(MOB()||e.ctrlKey||(e.target.closest&&e.target.closest("#gl")))return;const now=performance.now();
+  if(now-wT>260){wx=0;wDone=false}wT=now;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;wx+=e.deltaX;
+  if(!wDone&&wx<-120&&canBack()){wDone=true;back()}},{passive:true});
+function swEnd(x,y){if(!sw)return;const dx=x-sw.x,dy=y-sw.y,dt=Date.now()-sw.t,L=sw.lb,ok=sw.h&&dx>60&&(dx>innerWidth*.28||dt<600);sw=null;
+if(L){lb.style.transition="transform .22s ease";lb.style.transform=ok?`translateX(${innerWidth}px)`:"";setTimeout(()=>{lb.style.transition="";lb.style.transform="";if(ok)back()},ok?220:240);return}
+if(ok)back()}
+addEventListener("touchstart",e=>{sw=null;if(!MOB()||e.touches.length!==1||e.target.closest("#gl")||!canBack())return;const t=e.touches[0];sw={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,t:Date.now(),h:null,lb:lb.classList.contains("open")}},{passive:true});
+addEventListener("touchmove",e=>{if(!sw)return;const t=e.touches[0];sw.lx=t.clientX;sw.ly=t.clientY;const dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+if(sw.h===null&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.h=Math.abs(dx)>Math.abs(dy)*1.2&&dx>0;
+if(sw.h===false){sw=null;return}
+if(sw.h){if(e.cancelable)e.preventDefault();if(sw.lb)lb.style.transform=`translateX(${Math.max(0,dx)}px)`}},{passive:false});
+addEventListener("touchend",e=>{const t=e.changedTouches[0];swEnd(t.clientX,t.clientY)},{passive:true});
+addEventListener("touchcancel",()=>{if(sw)swEnd(sw.lx,sw.ly)},{passive:true});
+$("lbX").onclick=close;$("lbPv").onclick=()=>open(cur-1);$("lbNx").onclick=()=>open(cur+1);
+document.addEventListener("keydown",e=>{if(lb.classList.contains("open")){if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1);return}
+if(LAP()||MOB())return;if(e.key==="+"||e.key==="=")zoom(s*1.2);if(e.key==="-")zoom(s/1.2)});
+
+/* scala della tavola */
+const st=$("stage");
+const fitS=()=>Math.min(innerWidth/1684,1.2);
+function zoom(v){if(MOB()||LAP()){s=1;bd.style.transform="";st.style.width=st.style.height="";return}s=Math.max(.2,Math.min(2.5,v));bd.style.transform=`scale(${s})`;st.style.width=1684*s+"px";st.style.height=2384*s+"px"}
+zoom(fitS());
+
+/* schermata di benvenuto: foto a tutto schermo e titolo in lettere da legno stirate in verticale;
+   ogni lettera è un tracciato che si trasforma, punto per punto, nella lettera corrispondente del titolo
+   (la I diventa la torre di Satsop), tutte insieme, con accelerazioni nulle all'inizio e alla fine.
+   Trascinando il titolo verso il basso la schermata torna indietro, seguendo il dito. */
+(()=>{if(!window.MORPH)return;
+const RMq=matchMedia("(prefers-reduced-motion: reduce)").matches,H=document.documentElement,G=MORPH.g,NS="http://www.w3.org/2000/svg";
+const pairs=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+const sarea=c=>{let s=0;for(let i=0;i<c.length;i++){const p=c[i],q=c[(i+1)%c.length];s+=p[0]*q[1]-q[0]*p[1]}return s/2};
+function resample(c,N){const P=[...c,c[0]],L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  const T=L[L.length-1],o=[];let j=0;for(let k=0;k<N;k++){const d=T*k/N;while(L[j+1]<d)j++;const sg=L[j+1]-L[j]||1,t=(d-L[j])/sg;o.push([P[j][0]+(P[j+1][0]-P[j][0])*t,P[j][1]+(P[j+1][1]-P[j][1])*t])}return o}
+function nrm(c){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of c){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,s=Math.max(x1-x0,y1-y0)||1;return c.map(([x,y])=>[(x-cx)/s,(y-cy)/s])}
+function align(a,b){if(Math.sign(sarea(a))!==Math.sign(sarea(b)))b=b.slice().reverse();const na=nrm(a),nb=nrm(b),N=a.length;let best=1e18,r0=0;
+  for(let r=0;r<N;r++){let d=0;for(let i=0;i<N;i+=2){const p=na[i],q=nb[(i+r)%N];d+=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d>best)break}if(d<best){best=d;r0=r}}
+  return b.slice(r0).concat(b.slice(0,r0))}
+function startLayout(lines,box){const ua=MORPH.ua,cap=1760,sp=.22*ua,out=[];
+  lines.forEach((ln,k)=>{let pen=0;const g=[];for(const ch of ln){if(ch===" "){pen+=sp;continue}g.push({ch,x:pen});pen+=G[ch].wa}
+    const r=box[k],sx=r.w/pen,sy=r.h/cap;
+    for(const q of g)out.push({ch:q.ch,a:G[q.ch].a.map(c=>pairs(c).map(([x,y])=>[r.x+(q.x+x)*sx,r.y+(cap-y)*sy]))})});return out}
+function endLayout(){const M=MOB(),sc=bd.getBoundingClientRect().width/bd.offsetWidth,out=[];
+  const lines=M?[[$("m1"),$("mb1")],[$("m2"),$("mb2")]]:[[$("ttl"),$("bl")]];
+  for(const[el,mk]of lines){const fs=parseFloat(getComputedStyle(el).fontSize)*sc,k=fs/MORPH.ub,base=mk.getBoundingClientRect().top;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){for(let i=0;i<n.length;i++){const ch=n.data[i].toUpperCase();if(ch===" "||!G[ch])continue;
+      const rg=document.createRange();rg.setStart(n,i);rg.setEnd(n,i+1);const R=rg.getBoundingClientRect();
+      const isI=n.parentNode.id==="ii"||n.parentNode.id==="mi";
+      out.push({ch,isI,b:isI?null:G[ch].b.map(c=>pairs(c).map(([x,y])=>[R.left+x*k,base-y*k]))})}}}
+  const tp=$("itp").getAttribute("d").replace(/^M|Z$/g,"").split("L").map(p=>p.split(",").map(Number)),r=$("itw").getBoundingClientRect(),ts=r.width/parseFloat($("itw").style.width);
+  const tower=tp.map(([x,y])=>[r.left+x*ts,r.top+y*ts]);for(const o of out)if(o.isI)o.b=[tower];return out}
+const ease=t=>t<=0?0:t>=1?1:t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+(b-a)*t;
+let cur=null;   /* la schermata attiva, se c'è */
+function shell(dark){const ov=document.createElement("div");ov.className="intro";ov.setAttribute("role","presentation");
+  ov.innerHTML=`<div class="ph"></div><svg class="mo" xmlns="${NS}" aria-hidden="true"></svg><div class="sk">Tocca per entrare</div>`;
+  if(!dark){ov.style.backgroundColor="rgba(0,0,0,0)";ov.querySelector(".ph").style.cssText="transition:none;opacity:0;transform:none"}
+  document.body.appendChild(ov);H.classList.add("introing");H.style.overflow="hidden";
+  const o={ov,ph:ov.querySelector(".ph"),sv:ov.querySelector("svg.mo"),sk:ov.querySelector(".sk"),p:0,raf:0,timers:[],ready:false};
+  ov.addEventListener("click",()=>{if(!o.pulling)toHome(o)});return o}
+/* calcola le due configurazioni e prepara set(p): p=0 schermata di apertura, p=1 titolo della tavola */
+function geom(o){const M=MOB(),vw=innerWidth,vh=innerHeight,m=vw*.025,Ht=vh*(M?.8:.78),words=M?["COOLING","TOWERS"]:["COOLING TOWERS"];
+  o.sv.setAttribute("viewBox",`0 0 ${vw} ${vh}`);
+  const box=words.map((w,k)=>({x:m,y:(vh-Ht)/2+k*Ht/words.length,w:vw-2*m,h:Ht/words.length*(M?.96:1)}));
+  const S=startLayout(words,box),E=endLayout();if(E.length!==S.length)return false;
+  o.P=S.map((g,i)=>g.a.map((ca,j)=>{let cb=E[i].b[j]||E[i].b[0];if(E[i].isI)cb=align(ca,resample(cb,ca.length));return[ca,cb]}));
+  o.paths=S.map(()=>{const p=document.createElementNS(NS,"path");p.setAttribute("fill-rule","evenodd");o.sv.appendChild(p);return p});
+  o.set=p=>{o.p=p;const e=ease(p);
+    o.P.forEach((cs,i)=>o.paths[i].setAttribute("d",cs.map(([a,b])=>"M"+a.map((q,k)=>lerp(q[0],b[k][0],e).toFixed(1)+" "+lerp(q[1],b[k][1],e).toFixed(1)).join("L")+"Z").join("")));
+    const c=ease((p-.12)/.6),col=`rgb(${Math.round(207*(1-c))},${Math.round(35*(1-c))},${Math.round(28*(1-c))})`;o.paths.forEach(q=>q.setAttribute("fill",col));
+    const f=ease((p-.08)/.62);o.ph.style.opacity=1-f;o.ov.style.backgroundColor=`rgba(0,0,0,${1-f})`;o.sk.style.opacity=.55*(1-ease(p*4))};
+  o.ready=true;return true}
+/* porta p verso un valore, con il tempo lineare: la morbidezza la dà già set() */
+function run(o,to,dur,cb){cancelAnimationFrame(o.raf);const from=o.p,T0=performance.now();
+  const st=now=>{const t=Math.min(1,(now-T0)/Math.max(1,dur));o.set(lerp(from,to,t));if(t<1)o.raf=requestAnimationFrame(st);else cb&&cb()};o.raf=requestAnimationFrame(st)}
+function close(o){o.timers.forEach(clearTimeout);cancelAnimationFrame(o.raf);H.classList.remove("introing");o.sv.style.transition="opacity .3s";o.sv.style.opacity="0";
+  o.ov.style.pointerEvents="none";setTimeout(()=>{o.ov.remove();if(cur===o)cur=null;H.style.overflow=""},320)}
+function toHome(o){if(o.leaving)return;o.leaving=true;o.timers.forEach(clearTimeout);if(!o.ready){close(o);return}
+  o.ph.style.transition="none";run(o,1,Math.max(250,(1-o.p)*700),()=>close(o))}
+/* sequenza completa: pausa sul titolo stirato, poi metamorfosi */
+function sequence(o){o.leaving=false;o.timers.push(setTimeout(()=>{o.ph.style.transition="none";run(o,1,1400,()=>close(o))},1900))}
+/* prima apertura della sessione */
+let seen=false;try{seen=sessionStorage.getItem("ctIntro")==="1"}catch(e){}
+if(!seen){try{sessionStorage.setItem("ctIntro","1")}catch(e){}
+  const o=cur=shell(true);addEventListener("keydown",()=>{if(cur===o)toHome(o)},{once:true});
+  const fr=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]):Promise.resolve();
+  fr.then(()=>{fitTitle();requestAnimationFrame(()=>{if(o.leaving)return;if(!geom(o)){close(o);return}
+    o.set(0);o.ph.style.transition="none";o.ph.style.opacity="0";void o.ph.offsetWidth;o.ph.style.transition="opacity .9s ease";o.ph.style.opacity="1";
+    if(RMq){o.timers.push(setTimeout(()=>close(o),1200));return}sequence(o)})})}
+/* tirare giù il titolo: la schermata di apertura ritorna seguendo il gesto */
+const inHead=y=>y<$("box").getBoundingClientRect().top&&scrollY<=2;
+let pull=null;
+function pStart(y){if(cur||RMq)return;pull={y0:y,o:null,p:1}}
+function pMove(y){if(!pull)return false;const dy=y-pull.y0;
+  if(!pull.o){if(dy<8)return false;const o=shell(false);o.pulling=true;o.ov.style.pointerEvents="none";if(!geom(o)){close(o);pull=null;return false}o.set(1);pull.o=cur=o}
+  const p=1-Math.max(0,Math.min(1,(dy-8)/(innerHeight*.55)));pull.p=p;pull.o.set(p);return true}
+function release(o,p){o.pulling=false;if(p<.6){o.ov.style.pointerEvents="";run(o,0,Math.max(200,p*600),()=>sequence(o))}else run(o,1,Math.max(200,(1-p)*600),()=>close(o))}
+function pEnd(){if(!pull)return;const{o,p}=pull;pull=null;if(!o)return;release(o,p)}
+/* trackpad: in cima alla pagina, scorrere ancora verso l'alto riporta la schermata di apertura */
+let wp=null,wpT=0,wpTm=0,topAt=scrollY<=0?0:Infinity;
+addEventListener("scroll",()=>{if(scrollY>0)topAt=Infinity;else if(topAt===Infinity)topAt=performance.now()},{passive:true});
+addEventListener("wheel",e=>{if(MOB()||RMq||e.ctrlKey||(e.target.closest&&(e.target.closest("#gl,.lb")||(e.target.closest(".intro")&&!(wp&&wp.o)))))return;const now=performance.now();
+  if(now-wpT>240)wp=(scrollY<=0&&now-topAt>400&&!cur&&e.deltaY<0&&Math.abs(e.deltaY)>Math.abs(e.deltaX))?{acc:0,o:null,p:1}:null;wpT=now;if(!wp)return;
+  wp.acc=Math.max(0,wp.acc-e.deltaY);
+  if(!wp.o){if(wp.acc<180)return;const o=shell(false);o.pulling=true;o.ov.style.pointerEvents="none";if(!geom(o)){close(o);wp=null;return}o.set(1);wp.o=cur=o}
+  wp.p=1-Math.max(0,Math.min(1,(wp.acc-180)/(innerHeight*.9)));wp.o.set(wp.p);
+  clearTimeout(wpTm);const g=wp;wpTm=setTimeout(()=>{if(wp===g){wp=null;release(g.o,g.p)}},200)},{passive:true});
+bd.addEventListener("touchstart",e=>{const t=e.touches[0];if(e.touches.length===1&&inHead(t.clientY))pStart(t.clientY)},{passive:true});
+addEventListener("touchmove",e=>{if(pull&&pMove(e.touches[0].clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("touchend",pEnd,{passive:true});addEventListener("touchcancel",pEnd,{passive:true});
+bd.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||!inHead(e.clientY)||(e.target.closest&&e.target.closest("a,button,.meta,.flt")))return;pStart(e.clientY);e.preventDefault()});
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!pull)return;if(!(e.buttons&1)){pEnd();return}pMove(e.clientY)});
+addEventListener("pointerup",e=>{if(e.pointerType==="mouse")pEnd()});
+addEventListener("pointercancel",pEnd);addEventListener("blur",pEnd);
+bd.addEventListener("dragstart",e=>{if(inHead(e.clientY))e.preventDefault()});
+})();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitTitle();zoom(fitS());Atlas.resize()},150)});
+}
+</script>
+</body>
+</html>
