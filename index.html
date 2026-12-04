@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cooling Towers Archive</title>
+<link rel="preload" as="image" href="img/intro_pc.jpg" media="(min-width:720px)">
+<link rel="preload" as="image" href="img/intro.jpg" media="(max-width:719px)">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/xjd3hiq.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: brutalista contemporaneo; nero pieno, filetti sottili, testo minimo.
    IDEA: la tavola A1 di Stefano come muro di getto: titolo in calcestruzzo a vista, fotografie come casseri uguali.
@@ -58,7 +60,8 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .pl{all:unset;position:relative;display:block;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;background:#111;transition:opacity .25s}
 .pl.off{opacity:.1;pointer-events:none}
-.pl img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .3s,transform .6s}
+.pl img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) contrast(1.08);opacity:0;transition:filter .3s,transform .6s,opacity .4s ease}
+.pl img.ok{opacity:1}
 
 .pl:hover img,.pl:focus-visible img{filter:none}
 .pl::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
@@ -211,7 +214,6 @@ html{overscroll-behavior:none}
 <script src="lib/d3-array.min.js"></script>
 <script src="lib/d3-geo.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="lib/countries-50m.js"></script>
 <script src="lib/morph.js"></script>
 <script>
 {
@@ -318,7 +320,7 @@ $("vsw").addEventListener("click",()=>{try{sessionStorage.setItem("ctA1",A1()?"0
 try{document.fonts.load("900 100px 'Inter Tight'").then(fitTitle)}catch(e){}
 
 /* tavole: tutte 4:3, inquadratura centrata sul soggetto */
-$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
+$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/t/${d[0]}.jpg" loading="${i<12?"eager":"lazy"}" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
 $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
 
 /* categorie e atlante */
@@ -348,7 +350,7 @@ const cv=$("gl"),cx2=cv.getContext("2d"),DPR=2,RM=matchMedia("(prefers-reduced-m
 const prof=(()=>{const a=130/496,rb=220/496,rt=140/496,kb=Math.sqrt((rb/a)**2-1),kt=Math.sqrt((rt/a)**2-1),c=1/(kb+kt),zt=kb*c,o=[];for(let j=0;j<=16;j++){const z=j/16;o.push([z,a*Math.sqrt(1+((z-zt)/c)**2)])}return o})();
 let feats=[],mesh=null,ready=false,W=0,H=0,R=0,X=0,Y=0,rot=[-12,-38,0],k=1,sel=null,hov=-1,on=false,raf=0,idle=0,tw=null,drag=null;
 const proj=d3.geoOrthographic().clipAngle(90).precision(.3),path=d3.geoPath(proj,cx2),grat=d3.geoGraticule10(),sph={type:"Sphere"};
-(window.WORLD?Promise.resolve(window.WORLD):fetch("lib/countries-50m.json").then(r=>r.json())).then(t=>{feats=topojson.feature(t,t.objects.countries).features;mesh=topojson.mesh(t,t.objects.countries,(a,b)=>a!==b);ready=true;size();draw()});
+new Promise(res=>{const go=()=>{if(window.WORLD)return res(window.WORLD);const sc=document.createElement("script");sc.src="lib/countries-50m.js";sc.onload=()=>res(window.WORLD);document.head.appendChild(sc)};document.readyState==="complete"?setTimeout(go,300):addEventListener("load",()=>setTimeout(go,300),{once:true})}).then(t=>{feats=topojson.feature(t,t.objects.countries).features;mesh=topojson.mesh(t,t.objects.countries,(a,b)=>a!==b);ready=true;size();draw()});
 $("cl").innerHTML=order.map(c=>`<li><button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${byC[c].length}</sup></button></li>`).join("");
 $("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;sel===c?pick(null):pick(c)});
 $("st").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
@@ -365,7 +367,7 @@ g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
 g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
 const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
 D.forEach((d,i)=>{const ll=LL[d[0]];if(!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#cf231c")});
-if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(d[2])} · ${esc(d[5])}</span>`}
+if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/t/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(d[2])} · ${esc(d[5])}</span>`}
 const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
 t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
 function loop(ts){raf=0;if(!on)return;if(tw){const u=Math.min(1,(ts-tw.t0)/tw.d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
@@ -376,7 +378,7 @@ function pick(c){const h=HS();if(c){h.c?history.replaceState({atl:1,c},""):histo
 function pick0(c){sel=c;for(const b of $("cl").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.c===c);
 const idx=c?byC[c]:[];
 $("sh").textContent=c?`${c} · ${idx.length} ${idx.length===1?"centrale":"centrali"}`:"Seleziona un paese sul globo o nell'elenco";
-$("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
+$("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/t/${d[0]}.jpg" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
 $("cnt").textContent=c?`${idx.length} siti · ${c}`:"28 siti · 14 paesi";
 if(!c){go([-rot[0],-rot[1]],1,900);return}
 const ft=feats.find(x=>x.properties.name===EN[c]);let ctr,rho;
@@ -539,6 +541,9 @@ addEventListener("pointerup",e=>{if(e.pointerType==="mouse")pEnd()});
 addEventListener("pointercancel",pEnd);addEventListener("blur",pEnd);
 bd.addEventListener("dragstart",e=>{if(inHead(e.clientY))e.preventDefault()});
 })();
+document.addEventListener("load",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".pl"))t.classList.add("ok")},true);
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".pl"))t.classList.add("ok")},true);
+const markOk=()=>document.querySelectorAll(".pl img").forEach(m=>{if(m.complete)m.classList.add("ok")});markOk();new MutationObserver(markOk).observe(document.body,{childList:true,subtree:true});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitTitle();zoom(fitS());Atlas.resize()},150)});
 }
 </script>
