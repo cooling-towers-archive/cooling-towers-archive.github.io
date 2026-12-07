@@ -440,7 +440,7 @@ return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);id
 const lb=$("lb");
 function open(i){const g=lb.classList.contains("open")?cur>=NB:((i+D.length)%D.length)>=NB,a=g?NB:0,L=g?D.length-NB:NB;cur=a+(((i-a)%L)+L)%L;const d=D[cur];lb.scrollTop=0;$("lbI").src=`img/${d[0]}.jpg`;$("lbI").alt=d[1];$("lbN").textContent=lab(cur);$("lbT").textContent=d[1];
 $("lbD").innerHTML=[["Paese",esc(d[2])],["Torri",esc(d[3])],["Altezza",esc(d[4])],["Stato",`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(d[5])}`],...((d[11]&&d[11].rows)||[]).map(([k,v])=>[esc(k),esc(v)])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
-$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del "+((d[11]&&d[11].ver)||"4 dicembre 2026"):"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");$("lbX").focus()}
+$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del "+((d[11]&&d[11].ver)||"4 dicembre 2026"):"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");lb.scrollTop=0;$("lbX").focus()}
 const close=()=>{if(HS().lb)history.back();else lb.classList.remove("open")};
 addEventListener("popstate",e=>{const h=e.state||{};if(!h.lb)lb.classList.remove("open");menuClose();
 const inA=f==="__atl";if(h.atl&&!inA)setMode("__atl");if(!h.atl&&inA)setMode("Tutte");if(h.atl)Atlas.pick0(h.c||null)});
@@ -454,14 +454,21 @@ let wx=0,wT=0,wDone=false;
 addEventListener("wheel",e=>{if(MOB()||e.ctrlKey||(e.target.closest&&e.target.closest("#gl")))return;const now=performance.now();
   if(now-wT>260){wx=0;wDone=false}wT=now;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;wx+=e.deltaX;
   if(!wDone&&wx<-120&&canBack()){wDone=true;back()}},{passive:true});
-function swEnd(x,y){if(!sw)return;const dx=x-sw.x,dy=y-sw.y,dt=Date.now()-sw.t,L=sw.lb,ok=sw.h&&dx>60&&(dx>innerWidth*.28||dt<600);sw=null;
+/* scheda su telefono: swipe a sinistra = torre successiva, a destra = precedente; dal bordo sinistro (EDGE px) = indietro, come nel resto del sito */
+const EDGE=28,lbM=()=>[...lb.children].filter(x=>!x.classList.contains("ctl"));
+function lbX(x,o,tr){for(const el of lbM()){el.style.transition=tr||"";el.style.transform=x?`translateX(${x}px)`:"";el.style.opacity=o==null||o>=1?"":o}}
+function swNav(dx,dt){const go=Math.abs(dx)>60&&(Math.abs(dx)>innerWidth*.22||dt<450),sg=dx<0?1:-1;
+  if(!go){lbX(0,1,"transform .22s ease,opacity .22s ease");setTimeout(()=>lbX(0,1),240);return}
+  lbX(-sg*innerWidth,0,"transform .18s ease-in,opacity .18s ease-in");
+  setTimeout(()=>{open(cur+sg);lbX(sg*innerWidth*.35,0);void lb.offsetWidth;requestAnimationFrame(()=>{lbX(0,1,"transform .24s ease-out,opacity .24s ease-out");setTimeout(()=>lbX(0,1),260)})},180)}
+function swEnd(x,y){if(!sw)return;const dx=x-sw.x,dy=y-sw.y,dt=Date.now()-sw.t,L=sw.lb;if(sw.nav){const h=sw.h;sw=null;if(h)swNav(dx,dt);return}const ok=sw.h&&dx>60&&(dx>innerWidth*.28||dt<600);sw=null;
 if(L){lb.style.transition="transform .22s ease";lb.style.transform=ok?`translateX(${innerWidth}px)`:"";setTimeout(()=>{lb.style.transition="";lb.style.transform="";if(ok)back()},ok?220:240);return}
 if(ok)back()}
-addEventListener("touchstart",e=>{sw=null;if(!MOB()||e.touches.length!==1||e.target.closest("#gl,#glh")||!canBack())return;const t=e.touches[0];sw={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,t:Date.now(),h:null,lb:lb.classList.contains("open")}},{passive:true});
+addEventListener("touchstart",e=>{sw=null;if(!MOB()||e.touches.length!==1||e.target.closest("#gl,#glh")||!canBack())return;const t=e.touches[0];const L=lb.classList.contains("open");sw={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,t:Date.now(),h:null,lb:L,nav:L&&t.clientX>EDGE}},{passive:true});
 addEventListener("touchmove",e=>{if(!sw)return;const t=e.touches[0];sw.lx=t.clientX;sw.ly=t.clientY;const dx=t.clientX-sw.x,dy=t.clientY-sw.y;
-if(sw.h===null&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.h=Math.abs(dx)>Math.abs(dy)*1.2&&dx>0;
+if(sw.h===null&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.h=Math.abs(dx)>Math.abs(dy)*1.2&&(sw.nav||dx>0);
 if(sw.h===false){sw=null;return}
-if(sw.h){if(e.cancelable)e.preventDefault();if(sw.lb)lb.style.transform=`translateX(${Math.max(0,dx)}px)`}},{passive:false});
+if(sw.h){if(e.cancelable)e.preventDefault();if(sw.nav)lbX(dx,1-Math.min(.5,Math.abs(dx)/innerWidth));else if(sw.lb)lb.style.transform=`translateX(${Math.max(0,dx)}px)`}},{passive:false});
 addEventListener("touchend",e=>{const t=e.changedTouches[0];swEnd(t.clientX,t.clientY)},{passive:true});
 addEventListener("touchcancel",()=>{if(sw)swEnd(sw.lx,sw.ly)},{passive:true});
 $("lbX").onclick=close;$("lbPv").onclick=()=>open(cur-1);$("lbNx").onclick=()=>open(cur+1);
