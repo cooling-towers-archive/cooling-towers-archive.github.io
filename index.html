@@ -94,7 +94,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .st{aspect-ratio:8/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
 .flt{align-items:baseline}.flt .arb{order:0}.flt .rcb{order:1}.flt .atb{order:2}.flt .sec{order:3;display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto;justify-content:flex-end}
 .flt>button{font-size:14px}.flt .sec button{font-size:11px;opacity:.55}.flt .sec button[aria-pressed=true]{opacity:1}
-.flt .sq{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:currentColor}.flt>button .sq{width:9px;height:9px}
+.flt .sq{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--acc)}.flt>button .sq{width:9px;height:9px}
 .flt[data-m=ric] .sec,.flt[data-m=atl] .sec{visibility:hidden}
 .flt .rcb{color:#8fb3d9;opacity:1}.flt .rcb[aria-pressed=true]{border-bottom-color:#8fb3d9}.pl.hid{display:none}
 .flt .atb{color:#c8ff00;opacity:1}.flt .atb[aria-pressed=true]{border-bottom-color:#c8ff00}
@@ -348,7 +348,7 @@ $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open
 const states=["Tutte",...Object.keys(C).filter(k=>k!=="Riconvertita")];
 /* menu su due livelli: tre sezioni (Archivio, Riconvertite, Atlante); gli stati sono un sottofiltro dell'Archivio e fanno anche da legenda */
 const SL={"Abbandonata":"Abbandonate","Abbandonata con riserva":"Con riserva","In attesa di demolizione":"In attesa di demolizione","In demolizione":"In demolizione","Da verificare":"Da verificare"};
-$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq" style="background:${C[st]}"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
+$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
 $("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
 const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
 function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=(b.closest(".sec")?"Archivio · ":"")+b.innerHTML.replace(/<i[^>]*><\/i>/,"");menuClose();
