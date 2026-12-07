@@ -38,7 +38,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 @keyframes d2{0%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-160px,-120px) scale(1.15)}100%{transform:translate(120px,-40px) scale(1)}}
 </style>
 <div class="stage" id="stage"><div class="board" id="board">
-  <div class="meta" style="top:26px"><span>Cooling Towers Archive<span class="sub"> — Torri di raffreddamento dismesse</span></span><button type="button" class="vsw" id="vsw"></button><span>A1 · 594 × 841 mm</span></div>
+  <div class="meta" style="top:26px"><span>Cooling Towers Archive<span class="sub"> — Torri di raffreddamento dismesse</span></span><button type="button" class="vsw" id="vsw"></button><span class="a1m">A1 · 594 × 841 mm</span></div>
 
 
 <style>
@@ -94,7 +94,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .st{aspect-ratio:8/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
 .flt{align-items:baseline}.flt .arb{order:0}.flt .rcb{order:1}.flt .atb{order:2}.flt .sec{order:3;display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto;justify-content:flex-end}
 .flt>button{font-size:14px}.flt .sec button{font-size:11px;opacity:.55}.flt .sec button[aria-pressed=true]{opacity:1}
-.flt .sec .sq{display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:1px}
+.flt .sq{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:currentColor}.flt>button .sq{width:9px;height:9px}
 .flt[data-m=ric] .sec,.flt[data-m=atl] .sec{visibility:hidden}
 .flt .rcb{color:#8fb3d9;opacity:1}.flt .rcb[aria-pressed=true]{border-bottom-color:#8fb3d9}.pl.hid{display:none}
 .flt .atb{color:#c8ff00;opacity:1}.flt .atb[aria-pressed=true]{border-bottom-color:#c8ff00}
@@ -122,6 +122,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .wide .meta{z-index:6;pointer-events:none}.wide .meta .vsw{pointer-events:auto}
 .vsw:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 .mob .meta .sub{display:none}
+.lap .a1m,.mob .a1m{display:none}
 /* versione smartphone */
 .mob .hbr{display:flex;align-items:center;gap:14px}
 .mob .hb{all:unset;cursor:pointer;width:26px;height:20px;display:flex;flex-direction:column;justify-content:space-between}
@@ -144,7 +145,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .mob .flt::-webkit-scrollbar{display:none}
 .mob .flt button{font-size:12px;white-space:nowrap;flex:none;align-self:flex-start;padding:8px 0}
 .mob .flt .atb,.mob .flt .rcb{margin-left:0}
-.mob .flt>*{order:0}.mob .flt .sec{flex-direction:column;gap:2px;margin-left:0;justify-content:flex-start}.mob .flt .sec{padding:6px 0 0 14px;border-left:1px solid #333;margin-top:4px}.mob .flt[data-m=ric] .sec,.mob .flt[data-m=atl] .sec{display:none}
+.mob .flt>*{order:0}.mob .flt .sec{flex-direction:column;gap:2px;margin-left:0;justify-content:flex-start}.mob .flt .sec{padding:2px 0 0 14px;margin-top:2px}.mob .flt[data-m=ric] .sec,.mob .flt[data-m=atl] .sec{display:none}
 .mob .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mob .pl .nm{font-size:11px;left:8px;right:26px;bottom:7px}
 .mob .pl .ix{font-size:9px;right:8px;bottom:8px}
@@ -347,10 +348,10 @@ $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open
 const states=["Tutte",...Object.keys(C).filter(k=>k!=="Riconvertita")];
 /* menu su due livelli: tre sezioni (Archivio, Riconvertite, Atlante); gli stati sono un sottofiltro dell'Archivio e fanno anche da legenda */
 const SL={"Abbandonata":"Abbandonate","Abbandonata con riserva":"Con riserva","In attesa di demolizione":"In attesa di demolizione","In demolizione":"In demolizione","Da verificare":"Da verificare"};
-$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true">Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq" style="background:${C[st]}"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false">Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false">Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
+$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq" style="background:${C[st]}"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
 $("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
 const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
-function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=b.closest(".sec")?"Archivio · "+b.innerHTML.replace(/<i[^>]*><\/i>/,""):b.innerHTML;menuClose();
+function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=(b.closest(".sec")?"Archivio · ":"")+b.innerHTML.replace(/<i[^>]*><\/i>/,"");menuClose();
 const sec=v==="Riconvertita"?"ric":v==="__atl"?"atl":"arc";$("flt").dataset.m=sec;for(const x of bs)x.setAttribute("aria-pressed",x.dataset.s===f||(sec==="arc"&&x.classList.contains("arb")));
 const A=f==="__atl";$("grid").hidden=A;$("atl").hidden=!A;
 if(A){Atlas.show();if(LAP()){const y=$("box").getBoundingClientRect().top+scrollY;if(scrollY<y-2)scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}Atlas.hide();
