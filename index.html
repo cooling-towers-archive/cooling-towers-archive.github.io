@@ -16,7 +16,7 @@
    PICTURE: titolo con trama di cassero e le due O con la foto scelta da Stefano; griglia 4 x 7 di fotografie senza didascalie.
    COLOUR and TYPE: #000, cemento, bianco; Archivo Black espanso per il titolo e i nomi, Space Mono per i dati.
    LAYOUT: foglio 1684 x 2384 (594 x 841 mm), margini 115; menu minimo fisso; scheda a tutto schermo al clic; grana sopra tutto. */
-:root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--g:#7fb58f;--y:#d8b65a;--o:#d98a4e;--r:#d0605a;--n:#8a8580;--acc:#c8ff00}
+:root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--g:#7fb58f;--y:#d8b65a;--o:#d98a4e;--r:#d0605a;--n:#8a8580;--b:#8fb3d9;--acc:#c8ff00}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -150,7 +150,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .mob .sh{font-size:11px}
 </style>
   <div class="box" id="box">
-  <div class="hbr"><button type="button" class="hb" id="hb" aria-expanded="false" aria-controls="flt" aria-label="Menu"><i></i><i></i><i></i></button><span class="hbl" id="hbl">Tutte<sup>28</sup></span></div>
+  <div class="hbr"><button type="button" class="hb" id="hb" aria-expanded="false" aria-controls="flt" aria-label="Menu"><i></i><i></i><i></i></button><span class="hbl" id="hbl">Tutte<sup>33</sup></span></div>
   <nav class="flt" id="flt" aria-label="Filtra per stato"></nav>
   <main class="grid" id="grid"></main>
   <section class="atl" id="atl" hidden aria-label="Atlante delle centrali">
@@ -161,7 +161,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
   </section>
   </div>
 
-    <div class="meta" style="bottom:28px;color:#f2efe9;z-index:2"><span id="cnt">28 siti · 14 paesi</span><span>Stefano Usai · Tesi magistrale · 2026</span></div>
+    <div class="meta" style="bottom:28px;color:#f2efe9;z-index:2"><span id="cnt">33 siti · 15 paesi</span><span>Stefano Usai · Tesi magistrale · 2026</span></div>
 </div></div>
 
 
@@ -219,7 +219,7 @@ html{overscroll-behavior:none}
 <script src="lib/morph.js"></script>
 <script>
 {
-const C={"Abbandonata":"var(--g)","Abbandonata con riserva":"var(--y)","In attesa di demolizione":"var(--o)","In demolizione":"var(--r)","Da verificare":"var(--n)"};
+const C={"Abbandonata":"var(--g)","Abbandonata con riserva":"var(--y)","In attesa di demolizione":"var(--o)","In demolizione":"var(--r)","Da verificare":"var(--n)","Riconvertita":"var(--b)"};
 // [file, nome, paese, torri, altezza, stato, nota, ricerca, punto focale, avviso]
 const D=[
 ["satsop", "Satsop, Washington", "Stati Uniti", "2", "151 m (496 piedi)", "Abbandonata", "Centrale nucleare mai entrata in esercizio (lavori fermi nel 1982); torri conservate nel parco d'impresa, chiuse al pubblico.", "Satsop cooling tower", "50% 40%", "", [["NPR, 2009", "https://www.npr.org/2009/04/30/103648455/power-structures-shape-northwest-landscape"], ["Seattle Times, 1995", "https://archive.seattletimes.com/archive/?date=19950921&slug=2142692"]]],
@@ -249,7 +249,13 @@ const D=[
 ["novaky", "Nováky", "Slovacchia", "[da verificare]", "[da verificare]", "Da verificare", "Ultima turbina ferma il 20 dicembre 2023; area destinata a fotovoltaico e trattamento rifiuti.", "Elektráreň Nováky chladiaca veža", "50% 55%", "", []],
 ["vojany", "Vojany", "Slovacchia", "[da verificare]", "[da verificare]", "Da verificare", "Chiusa il 26 marzo 2024; area in attesa di bonifica.", "Elektráreň Vojany chladiace veže", "50% 58%", "", []],
 ["stendal", "Stendal, Arneburg", "Germania", "0 (3 costruite, abbattute)", "150 m (progetto)", "Da verificare", "Delle otto torri previste ne furono costruite tre, alte 150 m, abbattute nel 1994 e nel 1999: oggi a Stendal non ci sono torri.", "Kernkraftwerk Stendal Kühlturm", "50% 35%", "La foto non può ritrarre una torre esistente a Stendal: va riattribuita o tolta dalla raccolta.", [["KKW Stendal, storia del cantiere", "http://www.ycdt.de/kkw-stendal/geschichte.htm"], ["Modern Ruins", "https://www.modernruins.de/index.php/lost-places/industrie-und-gewerbe/kraftwerke/kernkraftwerk-stendal"]]],
-["blachownia", "Blachownia, Kędzierzyn-Koźle", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale da 3 × 55 MW ritirata nel 2014; presenza delle torri da verificare.", "Elektrownia Blachownia chłodnia kominowa", "50% 45%", "Attribuzione della foto da verificare: torri con pennacchio in paesaggio montano.", [["Global Energy Monitor", "https://www.gem.wiki/Blachownia_Nowa_power_station"]]]
+["blachownia", "Blachownia, Kędzierzyn-Koźle", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale da 3 × 55 MW ritirata nel 2014; presenza delle torri da verificare.", "Elektrownia Blachownia chłodnia kominowa", "50% 45%", "Attribuzione della foto da verificare: torri con pennacchio in paesaggio montano.", [["Global Energy Monitor", "https://www.gem.wiki/Blachownia_Nowa_power_station"]]],
+/* PRECEDENTI DI RIUSO (7 dicembre 2026): torri già riconvertite. Campo 12 opzionale: righe aggiuntive della scheda e data di verifica */
+["pirelli-bicocca", "Sede Pirelli, Bicocca", "Italia", "1", "[da verificare]", "Riconvertita", "Torre del 1950 conservata al centro della nuova sede: una struttura interna indipendente segue il profilo del guscio e regge quattro livelli di sale riunioni, collegati agli uffici da passerelle sospese.", "Pirelli Bicocca torre di raffreddamento Gregotti", "50% 50%", "Foto da inserire.", [["Archello", "https://archello.com/project/pirelli-real-estate-headquarters-at-bicocca"], ["Dezeen, 2024", "https://www.dezeen.com/2024/10/03/cooling-towers-reuse-under-threat/"]], {rows:[["Progetto","Gregotti Associati International"],["Anno","[da verificare: 2003–2007]"],["Uso","Sede direzionale; sala conferenze da 350 posti"]],ver:"7 dicembre 2026"}],
+["venezia-heritage-tower", "Venezia Heritage Tower, Porto Marghera", "Italia", "1", "54,22 m", "Riconvertita", "Torre del 1938 sottratta alla demolizione e riconvertita nel 2009: museo d'impresa, auditorium e osservatorio in quota.", "Venezia Heritage Tower Porto Marghera", "50% 50%", "Foto da inserire. Progettista della riconversione non indicato dalle fonti.", [["Porto di Venezia, 2026", "https://www.port.venice.it/wp-content/uploads/2026/03/Programma_VHT.pdf"], ["Dezeen, 2024", "https://www.dezeen.com/2024/10/03/cooling-towers-reuse-under-threat/"]], {rows:[["Progetto","[da verificare]"],["Anno","2009"],["Uso","Museo, auditorium da circa 120 posti, osservatorio"]],ver:"7 dicembre 2026"}],
+["shougang", "Shougang, Pechino", "Cina", "4", "[da verificare]", "Riconvertita", "Le quattro torri dell'ex acciaieria fanno da fondale al trampolino olimpico del 2022; dal novembre 2024 una ospita un campo da basket pubblico.", "Shougang cooling towers Big Air", "50% 50%", "Foto da inserire.", [["Architectural Record, 2022", "https://www.architecturalrecord.com/articles/15552-olympic-ski-slope-offers-a-post-industrial-vision-for-chinas-rust-belt"], ["Comune di Pechino, 2024", "https://english.beijing.gov.cn/consuminginbeijing/news/202411/t20241129_3952769.html"]], {rows:[["Progetto","TeamMinus (Big Air); campo nella torre: [da verificare]"],["Anno","2022; 2024"],["Uso","Fondale olimpico; campo da basket"]],ver:"7 dicembre 2026"}],
+["kalkar", "Wunderland Kalkar", "Germania", "1", "[da verificare]", "Riconvertita", "Centrale nucleare veloce SNR-300, mai entrata in esercizio, trasformata in parco divertimenti: parete d'arrampicata sul guscio esterno e giostra all'interno della torre.", "Wunderland Kalkar cooling tower", "50% 50%", "Foto da inserire.", [["Wikipedia", "https://en.wikipedia.org/wiki/Wunderland_Kalkar"], ["Dezeen, 2024", "https://www.dezeen.com/2024/10/03/cooling-towers-reuse-under-threat/"]], {rows:[["Progetto","Iniziativa dell'imprenditore Hennie van der Most"],["Anno","Anni Novanta [da verificare]"],["Uso","Parco divertimenti"]],ver:"7 dicembre 2026"}],
+["orlando-soweto", "Orlando Towers, Soweto", "Sudafrica", "2", "[da verificare]", "Riconvertita", "Le due torri dell'ex centrale di Orlando, dipinte con grandi murales, ospitano bungee jumping e altri sport estremi.", "Orlando Towers Soweto", "50% 50%", "Foto da inserire.", [["Wikipedia", "https://en.wikipedia.org/wiki/Orlando_Power_Station"], ["Dezeen, 2024", "https://www.dezeen.com/2024/10/03/cooling-towers-reuse-under-threat/"]], {rows:[["Progetto","Nessun progettista architettonico documentato"],["Anno","[da verificare]"],["Uso","Sport estremi, murales"]],ver:"7 dicembre 2026"}],
 ];
 /* SCHEDE IN PREPARAZIONE: non vengono mostrate. Quando la foto è in img/<slug>.jpg, spostare la riga dentro D
    e aggiungere le coordinate in LL (e "Sudafrica":"South Africa" in EN per Komati). */
@@ -258,6 +264,7 @@ const DRAFT=[
 ["lodz-ec2", "Elektrociepłownia EC2, Łódź", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale di cogenerazione chiusa nel 2015; nel 2026 i camini sono stati demoliti e sull'area è previsto un quartiere residenziale. Permanenza della torre da verificare.", "Łódź EC2 chłodnia kominowa", "50% 50%", "Foto prevista: Marian Naworski, Wikimedia Commons; licenza da verificare.", [["Abandoned Spaces", "https://abandonedspaces.com/industry/lodz.html"], ["Spider's Web, ottobre 2026", "https://spidersweb.pl/2026/10/lodz-kominy-wyburzenie.html"]]]
 ];
 
+const TOT=()=>`${D.length} siti · ${new Set(D.map(d=>d[2])).size} paesi`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nn=i=>String(i+1).padStart(2,"0");
 const $=id=>document.getElementById(id);
@@ -327,14 +334,14 @@ $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open
 
 /* categorie e atlante */
 const states=["Tutte",...Object.keys(C)];
-$("flt").innerHTML=states.map(st=>{const n=st==="Tutte"?D.length:D.filter(d=>d[5]===st).length;return `<button type="button" data-s="${esc(st)}" aria-pressed="${st===f}">${esc(st)}<sup>${n}</sup></button>`}).join("")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false">Atlante<sup>14</sup></button>`;
+$("flt").innerHTML=states.map(st=>{const n=st==="Tutte"?D.length:D.filter(d=>d[5]===st).length;return `<button type="button" data-s="${esc(st)}" aria-pressed="${st===f}">${esc(st)}<sup>${n}</sup></button>`}).join("")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false">Atlante<sup>${new Set(D.map(d=>d[2])).size}</sup></button>`;
 $("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
 const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
 function setMode(v){f=v;const b=[...$("flt").children].find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=b.innerHTML;menuClose();for(const x of $("flt").children)x.setAttribute("aria-pressed",x.dataset.s===f);
 const A=f==="__atl";$("grid").hidden=A;$("atl").hidden=!A;
 if(A){Atlas.show();if(LAP()){const y=$("box").getBoundingClientRect().top+scrollY;if(scrollY<y-2)scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}Atlas.hide();
 for(const p of $("grid").querySelectorAll(".pl"))p.classList.toggle("off",f!=="Tutte"&&D[+p.dataset.i][5]!==f);
-$("cnt").textContent=f==="Tutte"?"28 siti · 14 paesi":`${D.filter(d=>d[5]===f).length} siti · ${f}`}
+$("cnt").textContent=f==="Tutte"?TOT():`${D.filter(d=>d[5]===f).length} siti · ${f}`}
 /* cronologia: atlante, paese e scheda diventano passi, così il gesto indietro del telefono li richiude */
 const HS=()=>history.state||{};
 $("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.s;
@@ -342,8 +349,8 @@ if(v==="__atl"){if(f!=="__atl")history.pushState({atl:1},"")}else if(HS().atl)hi
 
 /* atlante: globo ortografico, una torre per ogni centrale */
 const Atlas=(()=>{
-const LL={satsop:[-123.47,46.96],"santa-barbara":[11.46,43.55],willington:[-1.55,52.85],charleroi:[4.39,50.42],ratcliffe:[-1.26,52.87],inota:[18.16,47.2],"rancho-seco":[-121.12,38.34],bellefonte:[-85.93,34.71],tmi2:[-76.72,40.15],zhengzhou:[113.55,34.8],bathinda:[74.96,30.22],vilvoorde:[4.44,50.93],pietrafitta:[12.07,43.0],"west-burton":[-0.81,53.36],"fiddlers-ferry":[-2.69,53.37],heyden:[8.99,52.39],melnik:[14.42,50.42],erevan:[44.49,40.14],azomures:[24.52,46.53],grozavesti:[26.06,44.44],zimmer:[-84.23,38.87],chernobyl:[30.1,51.39],zabrze:[18.78,50.32],perry:[-81.14,41.8],novaky:[18.53,48.7],vojany:[22.0,48.56],stendal:[11.99,52.67],blachownia:[18.27,50.36]};
-const EN={"Stati Uniti":"United States of America","Regno Unito":"United Kingdom","Italia":"Italy","Belgio":"Belgium","Ungheria":"Hungary","Cina":"China","India":"India","Germania":"Germany","Repubblica Ceca":"Czechia","Armenia":"Armenia","Romania":"Romania","Ucraina":"Ukraine","Polonia":"Poland","Slovacchia":"Slovakia"};
+const LL={satsop:[-123.47,46.96],"santa-barbara":[11.46,43.55],willington:[-1.55,52.85],charleroi:[4.39,50.42],ratcliffe:[-1.26,52.87],inota:[18.16,47.2],"rancho-seco":[-121.12,38.34],bellefonte:[-85.93,34.71],tmi2:[-76.72,40.15],zhengzhou:[113.55,34.8],bathinda:[74.96,30.22],vilvoorde:[4.44,50.93],pietrafitta:[12.07,43.0],"west-burton":[-0.81,53.36],"fiddlers-ferry":[-2.69,53.37],heyden:[8.99,52.39],melnik:[14.42,50.42],erevan:[44.49,40.14],azomures:[24.52,46.53],grozavesti:[26.06,44.44],zimmer:[-84.23,38.87],chernobyl:[30.1,51.39],zabrze:[18.78,50.32],perry:[-81.14,41.8],novaky:[18.53,48.7],vojany:[22.0,48.56],stendal:[11.99,52.67],blachownia:[18.27,50.36],"pirelli-bicocca":[9.21,45.52],"venezia-heritage-tower":[12.24,45.46],shougang:[116.16,39.92],kalkar:[6.32,51.76],"orlando-soweto":[27.93,-26.25]};
+const EN={"Stati Uniti":"United States of America","Regno Unito":"United Kingdom","Italia":"Italy","Belgio":"Belgium","Ungheria":"Hungary","Cina":"China","India":"India","Germania":"Germany","Repubblica Ceca":"Czechia","Armenia":"Armenia","Romania":"Romania","Ucraina":"Ukraine","Polonia":"Poland","Slovacchia":"Slovakia","Sudafrica":"South Africa"};
 const IT=Object.fromEntries(Object.entries(EN).map(([a,b])=>[b,a]));
 const byC={};D.forEach((d,i)=>{(byC[d[2]]=byC[d[2]]||[]).push(i)});
 const order=Object.keys(byC).sort((a,b)=>byC[b].length-byC[a].length||a.localeCompare(b,"it"));
@@ -381,7 +388,7 @@ function pick0(c){sel=c;for(const b of $("cl").querySelectorAll("button"))b.setA
 const idx=c?byC[c]:[];
 $("sh").textContent=c?`${c} · ${idx.length} ${idx.length===1?"centrale":"centrali"}`:"Seleziona un paese sul globo o nell'elenco";
 $("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/t/${d[0]}.jpg" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${nn(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
-$("cnt").textContent=c?`${idx.length} siti · ${c}`:"28 siti · 14 paesi";
+$("cnt").textContent=c?`${idx.length} siti · ${c}`:TOT();
 if(!c){go([-rot[0],-rot[1]],1,900);return}
 const ft=feats.find(x=>x.properties.name===EN[c]);let ctr,rho;
 if(c==="Stati Uniti"){ctr=[-98,39];rho=.42}else{ctr=d3.geoCentroid(ft);rho=.02;const pts=[...idx.map(i=>LL[D[i][0]])];
@@ -409,14 +416,14 @@ cv.addEventListener("wheel",e=>{e.preventDefault();tw=null;idle=performance.now(
   if(e.ctrlKey){k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.012)));return}
   if(pad){const sv=57.3/(R*k)*DPR;rot=[rot[0]-e.deltaX*sv,Math.max(-85,Math.min(85,rot[1]+e.deltaY*sv)),0];return}
   k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.0015)))},{passive:false});
-return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);idle=performance.now()-3000;if(!raf)raf=requestAnimationFrame(loop);$("cnt").textContent=sel?$("cnt").textContent:"28 siti · 14 paesi"},hide(){on=false;if(raf)cancelAnimationFrame(raf);raf=0}};
+return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);idle=performance.now()-3000;if(!raf)raf=requestAnimationFrame(loop);$("cnt").textContent=sel?$("cnt").textContent:TOT()},hide(){on=false;if(raf)cancelAnimationFrame(raf);raf=0}};
 })();
 
 /* scheda */
 const lb=$("lb");
 function open(i){cur=(i+D.length)%D.length;const d=D[cur];$("lbI").src=`img/${d[0]}.jpg`;$("lbI").alt=d[1];$("lbN").textContent=nn(cur);$("lbT").textContent=d[1];
-$("lbD").innerHTML=[["Paese",esc(d[2])],["Torri",esc(d[3])],["Altezza",esc(d[4])],["Stato",`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(d[5])}`]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
-$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del 4 dicembre 2026":"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");$("lbX").focus()}
+$("lbD").innerHTML=[["Paese",esc(d[2])],["Torri",esc(d[3])],["Altezza",esc(d[4])],["Stato",`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(d[5])}`],...((d[11]&&d[11].rows)||[]).map(([k,v])=>[esc(k),esc(v)])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del "+((d[11]&&d[11].ver)||"4 dicembre 2026"):"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");$("lbX").focus()}
 const close=()=>{if(HS().lb)history.back();else lb.classList.remove("open")};
 addEventListener("popstate",e=>{const h=e.state||{};if(!h.lb)lb.classList.remove("open");menuClose();
 const inA=f==="__atl";if(h.atl&&!inA)setMode("__atl");if(!h.atl&&inA)setMode("Tutte");if(h.atl)Atlas.pick0(h.c||null)});
