@@ -372,7 +372,7 @@ let n=meas("TOWERS",100,1);const f2=100*BW/(n.r-n.l);n=meas("TOWERS",f2,1);
 Object.assign(m2.style,{fontFamily:FAM,letterSpacing:LS+"em",fontSize:f2+"px",left:-n.l+"px",top:"0px"});
 const Tm=meas("T",f2,0),t2=b1-.012*f1-($("mb2").offsetTop-Tm.a);m2.style.top=t2+"px";const b2=t2+$("mb2").offsetTop;
 towerI(-m.l+$("mi").offsetLeft+(I.l+I.r)/2,b1,I.a,0);
-bd.style.paddingTop=Math.round(b2)+"px";$("box").style.padding="18px 16px 64px";
+bd.style.paddingTop=Math.round(b2-.06*f2)+"px";$("box").style.padding="18px 16px 64px";
 metas.forEach(e=>{e.style.left=e.style.right="16px"});metas[0].style.top="14px";return}
 if(LP){/* portatile: titolo da bordo a bordo dello schermo, testata alta circa un quinto della finestra */
 const BW=bd.clientWidth,Y0l=Math.round(BW*.038),PD=28;
@@ -380,7 +380,7 @@ let m=meas(T,100,1);const mi=marginI(100)/100,fs=100*BW/(m.r-m.l+2*mi*100);m=mea
 Object.assign(ttl.style,{fontFamily:FAM,fontWeight:900,letterSpacing:LS+"em",wordSpacing:WS+"em",paddingRight:"0",fontSize:fs+"px",left:(-m.l)+"px",top:"0px"});
 const I=meas("I",fs,0),shift=Y0l-($("bl").offsetTop-I.a);ttl.style.top=shift+"px";
 const base=shift+$("bl").offsetTop;towerI(-m.l+$("ii").offsetLeft+(I.l+I.r)/2,base,I.a,.08*fs);
-bd.style.paddingTop=Math.round(base)+"px";$("box").style.padding=`0 ${PD}px 64px`;
+bd.style.paddingTop=Math.round(base-.06*fs)+"px";$("box").style.padding=`0 ${PD}px 64px`;
 metas.forEach(e=>{e.style.left=e.style.right=PD+"px"});metas[0].style.top=Math.round(BW*.009)+"px";return}
 bd.style.paddingTop="";metas[0].style.top="26px";
 let m=meas(T,100,1);const mi=marginI(100)/100;const fs=100*W/(m.r-m.l+2*mi*100);m=meas(T,fs,1);$("ii").style.margin="0 "+mi+"em";
@@ -389,7 +389,7 @@ const I=meas("I",fs,0),capTop=$("bl").offsetTop-I.a;
 const shift=Y0-capTop;ttl.style.top=shift+"px";
 const base=shift+$("bl").offsetTop,H=I.a,cx=X0-m.l+$("ii").offsetLeft+(I.l+I.r)/2;
 towerI(cx,base,H,.08*fs);
-const boxTop=Math.round(base);$("box").style.top=boxTop+"px";
+const boxTop=Math.round(base-.06*fs);$("box").style.top=boxTop+"px";
 /* foto: griglia 4×7 in 4:3 con margine uguale ai lati e sul fondo, che riempie il foglio */
 const fh=$("flt").offsetHeight,avail=2384-boxTop-26-fh-22,p=Math.max(16,(1.3125*1684-avail)/1.625);
 $("box").style.padding=`26px ${p}px ${p}px`;metas.forEach(e=>{e.style.left=e.style.right=p+"px"});}
