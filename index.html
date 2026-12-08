@@ -351,11 +351,11 @@ const SL={"Abbandonata":"Abbandonate","Abbandonata con riserva":"Con riserva","I
 $("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
 $("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
 const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
-/* cambio di categoria: le foto della categoria salgono in testa alla griglia (le altre restano scurite dopo), ogni foto scivola nella nuova posizione, in sequenza */
-function slide(ps,R0){const vh=innerHeight;let k=0;
-for(const p of ps){p.getAnimations().forEach(a=>a.cancel());const r=p.getBoundingClientRect();if(r.top>vh+40||r.bottom<-40)continue;const o=R0.get(p),dl=Math.min(k++,18)*35;
-if(o){const dx=o.left-r.left,dy=o.top-r.top;if(!dx&&!dy)continue;p.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:650,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}
-else p.animate([{transform:"translateY(80px)",opacity:0},{transform:"none",opacity:1}],{duration:700,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}}
+/* cambio di categoria: le foto della categoria salgono in testa alla griglia (le altre restano scurite dopo), ogni foto scivola nella nuova posizione, tutte insieme */
+function slide(ps,R0){const vh=innerHeight;
+for(const p of ps){p.getAnimations().forEach(a=>a.cancel());const r=p.getBoundingClientRect();if(r.top>vh+40||r.bottom<-40)continue;const o=R0.get(p),dl=0;
+if(o){const dx=o.left-r.left,dy=o.top-r.top;if(!dx&&!dy)continue;p.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}
+else p.animate([{transform:"translateY(80px)",opacity:0},{transform:"none",opacity:1}],{duration:420,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}}
 function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=(b.closest(".sec")?"Archivio · ":"")+b.innerHTML.replace(/<i[^>]*><\/i>/,"");menuClose();
 const sec=v==="Riconvertita"?"ric":v==="__atl"?"atl":"arc";$("flt").dataset.m=sec;for(const x of bs)x.setAttribute("aria-pressed",x.dataset.s===f||(sec==="arc"&&x.classList.contains("arb")));
 const A=f==="__atl";$("grid").hidden=A;$("atl").hidden=!A;
