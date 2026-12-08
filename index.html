@@ -528,7 +528,7 @@ const order=Object.keys(byC).sort((a,b)=>byC[b].length-byC[a].length||a.localeCo
 const cv=$("gl"),cx2=cv.getContext("2d"),DPR=2,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* profilo della torre di Satsop, normalizzato sull'altezza */
 const prof=(()=>{const a=130/496,rb=220/496,rt=140/496,kb=Math.sqrt((rb/a)**2-1),kt=Math.sqrt((rt/a)**2-1),c=1/(kb+kt),zt=kb*c,o=[];for(let j=0;j<=16;j++){const z=j/16;o.push([z,a*Math.sqrt(1+((z-zt)/c)**2)])}return o})();
-let feats=[],mesh=null,ready=false,W=0,H=0,R=0,X=0,Y=0,rot=[-12,-38,0],k=1,sel=null,hov=-1,on=false,raf=0,idle=0,tw=null,drag=null;
+let feats=[],mesh=null,ready=false,W=0,H=0,R=0,X=0,Y=0,rot=[-12,-38,0],k=1,sel=null,hov=-1,on=false,raf=0,idle=0,tw=null,drag=null,GA=new Map(),lt=0;
 const proj=d3.geoOrthographic().clipAngle(90).precision(.3),path=d3.geoPath(proj,cx2),grat=d3.geoGraticule10(),sph={type:"Sphere"};
 new Promise(res=>{const go=()=>{if(window.WORLD)return res(window.WORLD);const sc=document.createElement("script");sc.src="lib/countries-50m.js";sc.onload=()=>res(window.WORLD);document.head.appendChild(sc)};document.readyState==="complete"?setTimeout(go,300):addEventListener("load",()=>setTimeout(go,300),{once:true})}).then(t=>{feats=topojson.feature(t,t.objects.countries).features;mesh=topojson.mesh(t,t.objects.countries,(a,b)=>a!==b);ready=true;size();draw()});
 $("cl").innerHTML=order.map(c=>`<li><button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(tr(c))}<sup>${byC[c].length}</sup></button></li>`).join("");
@@ -539,23 +539,28 @@ function size(){const r=cv.parentElement;W=r.offsetWidth*DPR;H=r.offsetHeight*DP
 const glh=$("glh");let hbK="";
 function setP(){proj.scale(R*k).translate([X,Y]).rotate(rot);const c=`circle(${Math.round(R*k/DPR+10)}px at ${Math.round(X/DPR)}px ${Math.round(Y/DPR)}px)`;if(c!==hbK){hbK=c;glh.style.clipPath=c;glh.style.webkitClipPath=c}}
 function tower(x,y,h,fill){const g=cx2;g.beginPath();prof.forEach(([z,r],j)=>{const px=x-r*h,py=y-z*h;j?g.lineTo(px,py):g.moveTo(px,py)});for(let j=prof.length-1;j>=0;j--){const[z,r]=prof[j];g.lineTo(x+r*h,y-z*h)}g.closePath();g.fillStyle=fill;g.fill()}
+const lerp=(a,b,t)=>Math.round(a+(b-a)*t),mix=a=>`rgb(${lerp(59,200,a)},${lerp(59,255,a)},${lerp(59,0,a)})`,tcol=a=>`rgb(${lerp(200,0,a)},${lerp(255,0,a)},0)`;
 function vis(ll){return d3.geoDistance(ll,[-rot[0],-rot[1]])<Math.PI/2-.015}
 function draw(){if(!ready||!W)return;setP();const g=cx2;g.clearRect(0,0,W,H);
 g.beginPath();path(sph);g.fillStyle="#0e0e0e";g.fill();
 g.beginPath();path(grat);g.strokeStyle="#1d1d1d";g.lineWidth=DPR;g.stroke();
 const has=new Set(Object.keys(byC).map(c=>EN[c]));
-for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=IT[n]&&IT[n]===sel?"#c8ff00":has.has(n)?"#3b3b3b":"#232323";g.fill()}
+const lit=[];for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=has.has(n)?"#3b3b3b":"#232323";g.fill();const a=GA.get(n);if(a>.004)lit.push([ft,a])}
+/* paese scelto: il colore d'accento sale insieme al movimento del globo, con un alone morbido che sfuma sui vicini */
+for(const[ft,a]of lit){g.save();g.beginPath();path(ft);g.shadowColor=`rgba(200,255,0,${(.38*a).toFixed(3)})`;g.shadowBlur=16*DPR*a;g.fillStyle=mix(a);g.fill();g.shadowBlur=0;g.globalAlpha=.3*a;g.lineWidth=1.2*DPR;g.strokeStyle="#e9ff9a";g.stroke();g.restore()}
 g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
 g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
 const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
-D.forEach((d,i)=>{const ll=LL[d[0]];if(isR(d)||!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#c8ff00")});
+D.forEach((d,i)=>{const ll=LL[d[0]];if(isR(d)||!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?tcol(GA.get(EN[sel])||0):"#c8ff00")});
 if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/t/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(tr(d[2]))} · ${esc(tr(d[5]))}</span>`}
 const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
 t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
-function loop(ts){raf=0;if(!on)return;if(tw){const u=Math.min(1,(ts-tw.t0)/tw.d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
+function loop(ts){raf=0;if(!on)return;const dt=lt?Math.min(64,ts-lt):16;lt=ts;
+const tg=sel&&EN[sel];if(tg&&!GA.has(tg))GA.set(tg,0);for(const[n,a]of GA){const to=n===tg?1:0,v=RM?to:a+(to-a)*(1-Math.exp(-dt/240));Math.abs(v-to)<.003?(to?GA.set(n,1):GA.delete(n)):GA.set(n,v)}
+if(tw){if(tw.t0==null)tw.t0=ts;const u=Math.min(1,(ts-tw.t0)/tw.d),s0=Math.min(1,u/.14),e=(1-Math.pow(1-u,3))*s0*s0*(3-2*s0),c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
 else if(!RM&&!sel&&!drag&&ts-idle>2500){rot[0]+=.06}
 draw();raf=requestAnimationFrame(loop)}
-function go(ll,k1,d=1300){tw={ip:d3.geoInterpolate([-rot[0],-rot[1]],ll),k0:k,k1,t0:performance.now(),d:RM?1:d}}
+function go(ll,k1,d=1300){tw={ip:d3.geoInterpolate([-rot[0],-rot[1]],ll),k0:k,k1,t0:null,d:RM?1:d}}
 function pick(c){const h=HS();if(c){h.c?history.replaceState({atl:1,c},""):history.pushState({atl:1,c},"")}else if(h.c){history.back();return}pick0(c)}
 function pick0(c){sel=c;for(const b of $("cl").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.c===c);
 const idx=c?byC[c]:[];
@@ -589,7 +594,7 @@ cv.addEventListener("wheel",e=>{e.preventDefault();tw=null;idle=performance.now(
   if(e.ctrlKey){k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.012)));return}
   if(pad){const sv=57.3/(R*k)*DPR;rot=[rot[0]-e.deltaX*sv,Math.max(-85,Math.min(85,rot[1]+e.deltaY*sv)),0];return}
   k=Math.max(1,Math.min(16,k*Math.exp(-e.deltaY*.0015)))},{passive:false});
-return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);idle=performance.now()-3000;if(!raf)raf=requestAnimationFrame(loop);$("cnt").textContent=sel?$("cnt").textContent:TOT()},hide(){on=false;if(raf)cancelAnimationFrame(raf);raf=0}};
+return{pick0,resize(){if(on){size();draw()}},show(){on=true;size();pick0(sel);idle=performance.now()-3000;if(!raf)raf=requestAnimationFrame(loop);$("cnt").textContent=sel?$("cnt").textContent:TOT()},hide(){on=false;lt=0;if(raf)cancelAnimationFrame(raf);raf=0}};
 })();
 
 /* scheda */
