@@ -490,7 +490,7 @@ $("vsw").addEventListener("click",()=>{try{sessionStorage.setItem("ctA1",A1()?"0
 try{document.fonts.load("900 100px 'Inter Tight'").then(fitTitle)}catch(e){}
 
 /* tavole: tutte 4:3, inquadratura centrata sul soggetto */
-$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl${isR(d)?" hid":""}" data-i="${i}" aria-label="${tr("Scheda")} ${esc(d[1])}">${LQ[d[0]]?`<i class="lq" style="background-image:url(${LQ[d[0]]})"></i>`:""}<img src="img/t2/${d[0]}.jpg" srcset="img/t2/${d[0]}.jpg 1x, img/t/${d[0]}.jpg 2x" width="320" height="240" loading="${i<18?"eager":"lazy"}" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
+$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl${isR(d)?" hid":""}" data-i="${i}" aria-label="${tr("Scheda")} ${esc(d[1])}">${LQ[d[0]]?`<i class="lq" style="background-image:url(${LQ[d[0]]})"></i>`:""}<img src="img/t2/${d[0]}.jpg" srcset="img/t2/${d[0]}.jpg 1x, img/t/${d[0]}.jpg 2x" width="320" height="240" loading="${i<(innerWidth>=720?18:4)?"eager":"lazy"}" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
 $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
 
 /* categorie e atlante */
