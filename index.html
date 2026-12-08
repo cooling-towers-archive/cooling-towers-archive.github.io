@@ -238,6 +238,16 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .lb dd .sq{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px;background:var(--acc)!important}
 ::selection{background:var(--acc);color:#000}
 html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
+/* livello hover (Taste Skill, regola 5): foto che si avvicina nella cornice, sottolineature che si ridisegnano, tasti che premono */
+@media (hover:hover){.pl:hover img.ok{transform:scale(1.03)}}
+.ifb,.vsw{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px}
+@media (hover:hover){.ifb:hover,.vsw:hover{animation:udraw .32s cubic-bezier(.2,.8,.2,1)}}
+@keyframes udraw{0%{background-size:0 1px}100%{background-size:100% 1px}}
+.flt button,.ifb,.vsw{transition:color .2s,border-color .2s,opacity .2s,transform .12s}
+.flt button:active,.ifb:active,.vsw:active{transform:scale(.96)}
+/* aree di tocco di almeno 24 px senza cambiare l'impaginato */
+.flt button{position:relative}.flt button::after,.ifb::after,.vsw::after{content:"";position:absolute;inset:-8px -5px}
+@media (prefers-reduced-motion:reduce){.pl:hover img.ok{transform:none}.ifb:hover,.vsw:hover{animation:none}}
 .lb .src{font-size:12px;line-height:1.5;color:var(--mute)}.lb .src a{font:inherit;text-transform:none;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}.lb .src a:hover{color:var(--ink)}
 .lb p{font-size:16px;line-height:1.55;max-width:44ch;margin:0 0 14px}
 .lb .wr{color:var(--o)}
