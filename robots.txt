@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cooling-towers-archive.github.io/sitemap.xml
