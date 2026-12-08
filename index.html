@@ -332,10 +332,78 @@ const DRAFT=[
 ["lodz-ec2", "Elektrociepłownia EC2, Łódź", "Polonia", "[da verificare]", "[da verificare]", "Da verificare", "Centrale di cogenerazione chiusa nel 2015; nel 2026 i camini sono stati demoliti e sull'area è previsto un quartiere residenziale. Permanenza della torre da verificare.", "Łódź EC2 chłodnia kominowa", "50% 50%", "", [["Abandoned Spaces", "https://abandonedspaces.com/industry/lodz.html"], ["Spider's Web, ottobre 2026", "https://spidersweb.pl/2026/10/lodz-kominy-wyburzenie.html"], ["Foto: Zorro2212, Wikimedia Commons (CC BY-SA 4.0)", "https://commons.wikimedia.org/wiki/File:Hotel_%27Alicja%27_and_EC2_cooling_tower,_%C5%81%C3%B3d%C5%BA_Politechniki_Avenue.jpg"]]]
 ];
 
+/* lingua: italiano se il dispositivo è in italiano, altrimenti inglese */
+const LEN=!/^it\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"it");
+const LTX={"Stati Uniti":"United States","Italia":"Italy","Regno Unito":"United Kingdom","Belgio":"Belgium","Ungheria":"Hungary","Cina":"China","India":"India","Germania":"Germany","Repubblica Ceca":"Czech Republic","Armenia":"Armenia","Romania":"Romania","Ucraina":"Ukraine","Polonia":"Poland","Slovacchia":"Slovakia","Sudafrica":"South Africa",
+"Abbandonata":"Abandoned","Abbandonata con riserva":"Abandoned, with reservations","In attesa di demolizione":"Awaiting demolition","In demolizione":"Being demolished","Da verificare":"To be verified","Riconvertita":"Converted",
+"Abbandonate":"Abandoned","Con riserva":"With reservations","Tutte":"All","Archivio":"Archive","Atlante":"Atlas","Riconvertite":"Converted",
+"Paese":"Country","Torri":"Towers","Altezza":"Height","Stato":"Status","Progetto":"Design","Anno":"Year","Uso":"Use",
+"Vedi la tavola A1":"View the A1 sheet","Torna alla versione schermo":"Back to the screen version","Tocca per entrare":"Tap to enter",
+"Fonti":"Sources","Fonti da aggiungere":"Sources to be added","verifica del":"checked on","Altre immagini su Google →":"More images on Google →",
+"Seleziona un paese sul globo o nell'elenco":"Select a country on the globe or in the list","centrale":"plant","centrali":"plants","siti":"sites","paesi":"countries","torri riconvertite":"converted towers",
+"Chiudi":"Close","Precedente":"Previous","Successiva":"Next","Scheda":"Entry","Scheda della torre":"Tower entry","Sezioni e stati":"Sections and statuses","Atlante delle centrali":"Atlas of the plants","Globo con le centrali; trascina per ruotare, rotella per ingrandire":"Globe with the plants; drag to rotate, scroll to zoom"};
+const tr=s=>LEN&&LTX[s]||s;
+const MO=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],MOE=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const trd=s=>LEN?String(s).replace(new RegExp("(\\d{1,2}) ("+MO.join("|")+") (\\d{4})","g"),(m,d,mo,y)=>d+" "+MOE[MO.indexOf(mo)]+" "+y):s;
+const VF=s=>LEN?String(s).replace(/\[da verificare(:?)/g,"[to be verified$1").replace(/\[da misurare\]/g,"[to be measured]").replace(/\[fonte non istituzionale\]/g,"[non-institutional source]").replace(/\[fonte da verificare\]/g,"[source to be verified]"):s;
+if(LEN){const E={
+"satsop":["Satsop, Washington",,,"151 m (496 ft)","Nuclear plant that never entered service (works halted in 1982); towers preserved in the business park, closed to the public."],
+"santa-barbara":["Santa Barbara, Cavriglia",,,,"Towers by Riccardo Morandi; one probably still used by the combined-cycle plant."],
+"willington":[,,,,"Abandoned since 1999, no heritage protection; on the Trent floodplain."],
+"charleroi":["IM power station, Charleroi",,,,"Closed in 2007; demolition decided but never carried out; on the banks of the Sambre."],
+"ratcliffe":[,,,,"Closed on 30 September 2024; listing refused with a certificate of immunity; demolition contracted to Erith, but the towers not before 2029."],
+"inota":[,,,,"Heller-Forgó dry cooling towers; festivals and light installations since 2023."],
+"rancho-seco":[,,,,"Publicly owned; the spent-fuel storage is still on site; public lake park."],
+"bellefonte":[,,,,"Nuclear plant never completed; possible return to energy use."],
+"tmi2":["Three Mile Island, Unit 2",,,,"Shut down since 1979; demolition subject to federal historic review."],
+"zhengzhou":["Zhengzhou power station",,"2 of 5",,"Three of the five 105 m towers were demolished on 25 June 2024; the two remaining have no heritage protection."],
+"bathinda":[,,,,"Shut down since 2017–2018; in 2020 the Punjab government decided to keep the four towers for their historic value, without formal protection; in the middle of the city."],
+"vilvoorde":["Engie power station, Vilvoorde",,,"almost 80 m","Installations of the Horst festival; photo projections since 2026."],
+"pietrafitta":[,,,,"Lignite units shut down since 2000; tower type to be verified."],
+"west-burton":[,,,,"Shut down since March 2023; site clearance due by 2028; tower demolition dates to be verified."],
+"fiddlers-ferry":[,,"4 of 8",,"The four northern towers were demolished on 3 December 2023; the last four are due to come down by the end of 2026."],
+"heyden":[,,,,"Dismantling began in autumn 2026; the tower blast is scheduled for January 2027."],
+"melnik":[,,,,"Closed in 2021; demolitions announced."],
+"erevan":["Thermal power station, Yerevan",,,,"Abandoned since 2010; two of the six original towers dismantled in 2011–2012."],
+"azomures":[,,"2 (in use in 2023)",,"The disused tower was demolished on 28 September 2023; the two remaining, 55 m high, were still in operation. The case needs reconsidering.","Photo to be checked: it may show the demolished tower."],
+"grozavesti":["Grozăvești, Bucharest",,,,"ELCEN is awaiting permits to demolish the existing plant entirely and build the “Cartierul Energiei”."],
+"zimmer":[,,,,"Plant closed in 2022; tower status to be verified."],
+"chernobyl":["Chernobyl, Units 5 and 6",,"2 (unfinished)",,"Exclusion zone: inaccessible, but much photographed."],
+"zabrze":["Zabrze CHP plant",,,,"Historic plant handed over to the city in 2022, now owned by Grupa Arche; the heritage procedure includes the tower."],
+"perry":["Perry, Unit 2, Ohio",,"1 (never used)",,"Twin of an operating tower, inside an active nuclear plant: can only be photographed from outside."],
+"novaky":[,,,,"Last turbine stopped on 20 December 2023; site earmarked for solar power and waste treatment."],
+"vojany":[,,,,"Closed on 26 March 2024; site awaiting remediation."],
+"stendal":[,,"0 (3 built, demolished)","150 m (design)","Of the eight towers planned, three were built, 150 m high, and demolished in 1994 and 1999: today there are no towers at Stendal.","The photo cannot show an existing tower at Stendal: it must be reattributed or removed from the collection."],
+"blachownia":[,,,,"3 × 55 MW plant retired in 2014; presence of the towers to be verified.","Photo attribution to be verified: towers with plume in a mountain landscape."],
+"pirelli-bicocca":["Pirelli headquarters, Bicocca",,,,"A 1950 tower preserved at the centre of the new headquarters: an independent inner structure follows the profile of the shell and carries four levels of meeting rooms, linked to the offices by suspended walkways.",,[["Design","Gregotti Associati International"],["Year","[to be verified: 2003–2007]"],["Use","Headquarters; 350-seat conference hall"]]],
+"venezia-heritage-tower":[,,,,"A 1938 tower saved from demolition and converted in 2009: corporate museum, auditorium and high-level observatory.","Photo: author [source to be verified]. Designer of the conversion not named in the sources.",[["Design","[to be verified]"],["Year","2009"],["Use","Museum, auditorium of about 120 seats, observatory"]]],
+"shougang":["Shougang, Beijing",,,,"The four towers of the former steelworks form the backdrop to the 2022 Olympic big air ramp; since November 2024 one houses a public basketball court.",,[["Design","TeamMinus (Big Air); court in the tower: [to be verified]"],["Year","2022; 2024"],["Use","Olympic backdrop; basketball court"]]],
+"kalkar":[,,,,"SNR-300 fast-breeder nuclear plant, never put into service, turned into an amusement park: climbing wall on the outer shell and a ride inside the tower.",,[["Design","Initiative of the entrepreneur Hennie van der Most"],["Year","1990s [to be verified]"],["Use","Amusement park"]]],
+"orlando-soweto":[,,,,"The two towers of the former Orlando power station, painted with large murals, host bungee jumping and other extreme sports.",,[["Design","No architectural designer documented"],["Year","[to be verified]"],["Use","Extreme sports, murals"]]]};
+for(const d of D){const e=E[d[0]];d[3]=VF(d[3]);d[4]=VF(d[4]);if(d[9])d[9]=VF(d[9]).replace(/^Foto da controllare/,"Photo to be checked").replace(/^Foto: /,"Photo: ");
+  if(d[10])d[10]=d[10].map(([t,u])=>[t.replace(/^Foto: /,"Photo: ").replace(/pubblico dominio/,"public domain").replace(/ottobre/,"October"),u]);
+  if(d[11]&&d[11].ver)d[11].ver=trd(d[11].ver);
+  if(!e)continue;const[n,,t,h,p,w,rows]=e;if(n)d[1]=n;if(t)d[3]=t;if(h)d[4]=h;if(p)d[6]=p;if(w)d[9]=w;if(rows&&d[11])d[11].rows=rows}
+document.documentElement.lang="en";
+for(const e of document.querySelectorAll("[aria-label]"))if(LTX[e.getAttribute("aria-label")])e.setAttribute("aria-label",LTX[e.getAttribute("aria-label")]);
+for(const id of ["lbG","sh"]){const e=document.getElementById(id);if(e&&LTX[e.textContent.trim()])e.textContent=LTX[e.textContent.trim()]}
+document.querySelector("#inf .iw").innerHTML=`<h2 id="infT">Cooling Towers Archive</h2>
+<p class="lead">An archive of decommissioned cooling towers: abandoned, awaiting demolition, being demolished or converted. <span id="infN"></span></p>
+<section><h3>Project</h3><p>The archive is part of Stefano Usai's master's thesis in architecture (2026). <span class="ph">[description of the thesis project to be completed]</span></p></section>
+<section><h3>Method</h3><p>Each entry gives country, number of towers, height and status, with the sources consulted and the date of the last check. Data not confirmed by the sources are marked “to be verified”. The converted towers (R01–R05) are precedents of reuse: they have a section of their own and are not included in the counts or in the atlas.</p><p class="ph">[selection criteria to be completed]</p></section>
+<section><h3>Sources</h3><p>The sources for each tower are listed at the bottom of its entry, with a link to the original.</p></section>
+<section><h3>Photo credits</h3><ul class="cr" id="infC"></ul><p class="ph">[credits for the other photographs to be completed]</p></section>
+<section><h3>Colophon</h3><dl class="co">
+<div><dt>Author</dt><dd>Stefano Usai · Master's thesis · 2026 · Supervisors Fabio Bacchini, Samanta Bartocci <span class="ph">[degree programme and university to be completed]</span></dd></div>
+<div><dt>Typefaces</dt><dd>Neue Haas Grotesk Display (Adobe Fonts), Inter Tight and Space Mono (Google Fonts)</dd></div>
+<div><dt>Cartography</dt><dd>Natural Earth via world-atlas, d3-geo, topojson-client</dd></div>
+<div><dt>Format</dt><dd>Website and A1 sheet, 594 × 841 mm</dd></div>
+<div><dt>Built with</dt><dd>HTML, CSS and JavaScript, published with GitHub Pages</dd></div>
+</dl></section>`}
 /* le riconvertite stanno in fondo a D e vivono solo nella loro pagina: fuori da "Tutte", dai conteggi e dall'atlante */
 const isR=d=>d[5]==="Riconvertita",R0=D.findIndex(isR),NB=R0<0?D.length:R0,BD=D.slice(0,NB);
 const lab=i=>i>=NB?"R"+String(i-NB+1).padStart(2,"0"):nn(i);
-const TOT=()=>`${BD.length} siti · ${new Set(BD.map(d=>d[2])).size} paesi`;
+const TOT=()=>`${BD.length} ${tr("siti")} · ${new Set(BD.map(d=>d[2])).size} ${tr("paesi")}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nn=i=>String(i+1).padStart(2,"0");
 const $=id=>document.getElementById(id);
@@ -395,19 +463,19 @@ const fh=$("flt").offsetHeight,avail=2384-boxTop-26-fh-22,p=Math.max(16,(1.3125*
 $("box").style.padding=`26px ${p}px ${p}px`;metas.forEach(e=>{e.style.left=e.style.right=p+"px"});}
 fitTitle();document.fonts&&document.fonts.ready.then(fitTitle);
 /* passaggio fra la versione schermo e la tavola A1 */
-$("vsw").textContent=A1()?"Torna alla versione schermo":"Vedi la tavola A1";
+$("vsw").textContent=tr(A1()?"Torna alla versione schermo":"Vedi la tavola A1");
 $("vsw").addEventListener("click",()=>{try{sessionStorage.setItem("ctA1",A1()?"0":"1")}catch(e){}location.reload()});
 try{document.fonts.load("900 100px 'Inter Tight'").then(fitTitle)}catch(e){}
 
 /* tavole: tutte 4:3, inquadratura centrata sul soggetto */
-$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl${isR(d)?" hid":""}" data-i="${i}" aria-label="Scheda ${esc(d[1])}">${LQ[d[0]]?`<i class="lq" style="background-image:url(${LQ[d[0]]})"></i>`:""}<img src="img/t/${d[0]}.jpg" loading="${i<12?"eager":"lazy"}" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
+$("grid").innerHTML=D.map((d,i)=>`<button type="button" class="pl${isR(d)?" hid":""}" data-i="${i}" aria-label="${tr("Scheda")} ${esc(d[1])}">${LQ[d[0]]?`<i class="lq" style="background-image:url(${LQ[d[0]]})"></i>`:""}<img src="img/t/${d[0]}.jpg" loading="${i<12?"eager":"lazy"}" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`).join("");
 $("grid").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
 
 /* categorie e atlante */
 const states=["Tutte",...Object.keys(C).filter(k=>k!=="Riconvertita")];
 /* menu su due livelli: tre sezioni (Archivio, Riconvertite, Atlante); gli stati sono un sottofiltro dell'Archivio e fanno anche da legenda */
 const SL={"Abbandonata":"Abbandonate","Abbandonata con riserva":"Con riserva","In attesa di demolizione":"In attesa di demolizione","In demolizione":"In demolizione","Da verificare":"Da verificare"};
-$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>Archivio<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq"></i>${esc(SL[st]||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>Riconvertite<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>Atlante<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
+$("flt").innerHTML=`<button type="button" class="arb" data-s="Tutte" aria-pressed="true"><i class="sq"></i>${tr("Archivio")}<sup>${BD.length}</sup></button><div class="sec">`+states.filter(st=>st!=="Tutte").map(st=>`<button type="button" data-s="${esc(st)}" aria-pressed="false"><i class="sq"></i>${esc(tr(SL[st])||st)}<sup>${BD.filter(d=>d[5]===st).length}</sup></button>`).join("")+`</div>`+(NB<D.length?`<button type="button" class="rcb" data-s="Riconvertita" aria-pressed="false"><i class="sq"></i>${tr("Riconvertite")}<sup>${D.length-NB}</sup></button>`:"")+`<button type="button" class="atb" data-s="__atl" aria-pressed="false"><i class="sq"></i>${tr("Atlante")}<sup>${new Set(BD.map(d=>d[2])).size}</sup></button>`;
 $("hb").addEventListener("click",()=>{const o=!$("flt").classList.contains("open");$("flt").classList.toggle("open",o);$("hb").setAttribute("aria-expanded",o)});
 const menuClose=()=>{$("flt").classList.remove("open");$("hb").setAttribute("aria-expanded","false")};
 /* cambio di categoria: le foto della categoria salgono in testa alla griglia (le altre restano scurite dopo), ogni foto scivola nella nuova posizione, tutte insieme */
@@ -415,14 +483,14 @@ function slide(ps,R0){const vh=innerHeight;
 for(const p of ps){p.getAnimations().forEach(a=>a.cancel());const r=p.getBoundingClientRect();if(r.top>vh+40||r.bottom<-40)continue;const o=R0.get(p),dl=0;
 if(o){const dx=o.left-r.left,dy=o.top-r.top;if(!dx&&!dy)continue;p.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}
 else p.animate([{transform:"translateY(80px)",opacity:0},{transform:"none",opacity:1}],{duration:420,delay:dl,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}}
-function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=(b.closest(".sec")?"Archivio · ":"")+b.innerHTML.replace(/<i[^>]*><\/i>/,"");menuClose();
+function setMode(v){f=v;const bs=[...$("flt").querySelectorAll("button")],b=bs.find(x=>x.dataset.s===v);if(b)$("hbl").innerHTML=(b.closest(".sec")?tr("Archivio")+" · ":"")+b.innerHTML.replace(/<i[^>]*><\/i>/,"");menuClose();
 const sec=v==="Riconvertita"?"ric":v==="__atl"?"atl":"arc";$("flt").dataset.m=sec;for(const x of bs)x.setAttribute("aria-pressed",x.dataset.s===f||(sec==="arc"&&x.classList.contains("arb")));
 const A=f==="__atl";$("grid").hidden=A;$("atl").hidden=!A;
 if(A){Atlas.show();if(LAP()){const y=$("box").getBoundingClientRect().top+scrollY;if(scrollY<y-2)scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}Atlas.hide();
 {const G=$("grid"),PS=[...G.querySelectorAll(".pl")],vis=x=>!x.classList.contains("hid"),R0=new Map(PS.filter(vis).map(x=>[x,x.getBoundingClientRect()]));
 for(const p of PS){const d=D[+p.dataset.i],RP=f==="Riconvertita";p.classList.toggle("hid",RP!==isR(d));p.classList.toggle("off",!RP&&f!=="Tutte"&&d[5]!==f)}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)slide(PS.filter(vis),R0)}
-$("cnt").textContent=f==="Tutte"?TOT():f==="Riconvertita"?`${D.length-NB} torri riconvertite`:`${BD.filter(d=>d[5]===f).length} siti · ${f}`}
+$("cnt").textContent=f==="Tutte"?TOT():f==="Riconvertita"?`${D.length-NB} ${tr("torri riconvertite")}`:`${BD.filter(d=>d[5]===f).length} ${tr("siti")} · ${tr(f)}`}
 /* cronologia: atlante, paese e scheda diventano passi, così il gesto indietro del telefono li richiude */
 const HS=()=>history.state||{};
 $("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;let v=b.dataset.s;if(b.closest(".sec")&&v===f)v="Tutte";
@@ -441,7 +509,7 @@ const prof=(()=>{const a=130/496,rb=220/496,rt=140/496,kb=Math.sqrt((rb/a)**2-1)
 let feats=[],mesh=null,ready=false,W=0,H=0,R=0,X=0,Y=0,rot=[-12,-38,0],k=1,sel=null,hov=-1,on=false,raf=0,idle=0,tw=null,drag=null;
 const proj=d3.geoOrthographic().clipAngle(90).precision(.3),path=d3.geoPath(proj,cx2),grat=d3.geoGraticule10(),sph={type:"Sphere"};
 new Promise(res=>{const go=()=>{if(window.WORLD)return res(window.WORLD);const sc=document.createElement("script");sc.src="lib/countries-50m.js";sc.onload=()=>res(window.WORLD);document.head.appendChild(sc)};document.readyState==="complete"?setTimeout(go,300):addEventListener("load",()=>setTimeout(go,300),{once:true})}).then(t=>{feats=topojson.feature(t,t.objects.countries).features;mesh=topojson.mesh(t,t.objects.countries,(a,b)=>a!==b);ready=true;size();draw()});
-$("cl").innerHTML=order.map(c=>`<li><button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${byC[c].length}</sup></button></li>`).join("");
+$("cl").innerHTML=order.map(c=>`<li><button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(tr(c))}<sup>${byC[c].length}</sup></button></li>`).join("");
 $("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;sel===c?pick(null):pick(c)});
 $("st").addEventListener("click",e=>{const p=e.target.closest(".pl");if(p)open(+p.dataset.i)});
 function size(){const r=cv.parentElement;W=r.offsetWidth*DPR;H=r.offsetHeight*DPR;cv.width=W;cv.height=H;if(MOB()||LAP()){R=Math.min(W,H)/2*.9;X=W/2}else{R=Math.min(H/2,W*.4)*.94;X=W*.41}Y=H/2}
@@ -459,7 +527,7 @@ g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
 g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
 const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
 D.forEach((d,i)=>{const ll=LL[d[0]];if(isR(d)||!vis(ll))return;const[x,y]=proj(ll);const inSel=d[2]===sel;tower(x,y+h*.08,h,i===hov?"#fff":inSel?"#000":"#c8ff00")});
-if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/t/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(d[2])} · ${esc(d[5])}</span>`}
+if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d=D[hov];if(t.dataset.i!=hov){t.dataset.i=hov;t.innerHTML=`<img src="img/t/${d[0]}.jpg" alt="" style="object-position:${d[8]}"><b>${esc(d[1])}</b><span>${esc(tr(d[2]))} · ${esc(tr(d[5]))}</span>`}
 const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
 t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
 function loop(ts){raf=0;if(!on)return;if(tw){const u=Math.min(1,(ts-tw.t0)/tw.d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
@@ -469,9 +537,9 @@ function go(ll,k1,d=1300){tw={ip:d3.geoInterpolate([-rot[0],-rot[1]],ll),k0:k,k1
 function pick(c){const h=HS();if(c){h.c?history.replaceState({atl:1,c},""):history.pushState({atl:1,c},"")}else if(h.c){history.back();return}pick0(c)}
 function pick0(c){sel=c;for(const b of $("cl").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.c===c);
 const idx=c?byC[c]:[];
-$("sh").textContent=c?`${c} · ${idx.length} ${idx.length===1?"centrale":"centrali"}`:"Seleziona un paese sul globo o nell'elenco";
-$("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="Scheda ${esc(d[1])}"><img src="img/t/${d[0]}.jpg" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
-$("cnt").textContent=c?`${idx.length} siti · ${c}`:TOT();
+$("sh").textContent=c?`${tr(c)} · ${idx.length} ${tr(idx.length===1?"centrale":"centrali")}`:tr("Seleziona un paese sul globo o nell'elenco");
+$("st").innerHTML=idx.map(i=>{const d=D[i];return `<button type="button" class="pl" data-i="${i}" aria-label="${tr("Scheda")} ${esc(d[1])}"><img src="img/t/${d[0]}.jpg" decoding="async" alt="${esc(d[1])}" style="object-position:${d[8]}"><span class="ix">${lab(i)}</span><span class="nm">${esc(d[1])}</span></button>`}).join("");
+$("cnt").textContent=c?`${idx.length} ${tr("siti")} · ${tr(c)}`:TOT();
 if(!c){go([-rot[0],-rot[1]],1,900);return}
 const ft=feats.find(x=>x.properties.name===EN[c]);let ctr,rho;
 if(c==="Stati Uniti"){ctr=[-98,39];rho=.42}else{ctr=d3.geoCentroid(ft);rho=.02;const pts=[...idx.map(i=>LL[D[i][0]])];
@@ -513,13 +581,13 @@ function lbImg(d){const el=$("lbI"),u=`img/${d[0]}.jpg`,e=pre(d),t=++imTok;el.st
     el.src=`img/t/${d[0]}.jpg`;e.p.then(v=>{if(v&&t===imTok){el.src=u;el.style.width=el.style.height=""}})}
   const g=cur>=NB,a=g?NB:0,L=g?D.length-NB:NB;setTimeout(()=>{for(const k of[1,-1,2])pre(D[a+(((cur+k-a)%L)+L)%L])},120)}
 function open(i){const g=lb.classList.contains("open")?cur>=NB:((i+D.length)%D.length)>=NB,a=g?NB:0,L=g?D.length-NB:NB;cur=a+(((i-a)%L)+L)%L;const d=D[cur];lb.scrollTop=0;$("lbI").alt=d[1];$("lbN").textContent=lab(cur);$("lbT").textContent=d[1];
-$("lbD").innerHTML=[["Paese",esc(d[2])],["Torri",esc(d[3])],["Altezza",esc(d[4])],["Stato",`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(d[5])}`],...((d[11]&&d[11].rows)||[]).map(([k,v])=>[esc(k),esc(v)])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
-$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?"Fonti: "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · verifica del "+((d[11]&&d[11].ver)||"4 dicembre 2026"):"Fonti da aggiungere";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");lb.scrollTop=0;lbImg(d);history.replaceState(history.state,"","#"+d[0]);$("lbX").focus()}
+$("lbD").innerHTML=[[tr("Paese"),esc(tr(d[2]))],[tr("Torri"),esc(d[3])],[tr("Altezza"),esc(d[4])],[tr("Stato"),`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(tr(d[5]))}`],...((d[11]&&d[11].rows)||[]).map(([k,v])=>[esc(k),esc(v)])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?tr("Fonti")+": "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")+" · "+tr("verifica del")+" "+((d[11]&&d[11].ver)||trd("4 dicembre 2026")):tr("Fonti da aggiungere");$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");lb.scrollTop=0;lbImg(d);history.replaceState(history.state,"","#"+d[0]);$("lbX").focus()}
 const close=()=>{if(HS().lb)history.back();else{lb.classList.remove("open");history.replaceState(history.state,"",location.pathname)}};
 /* pagina Info: progetto, metodo, crediti, colophon; ha un suo indirizzo (#info) */
 const inf=$("inf");
-$("infN").textContent=`${BD.length} siti in ${new Set(BD.map(d=>d[2])).size} paesi, più ${D.length-NB} precedenti di riuso.`;
-$("infC").innerHTML=D.map((d,i)=>{const c=(d[10]||[]).find(([t])=>/^Foto:/.test(t));return c?`<li><b>${esc(lab(i))} · ${esc(d[1])}</b>${/^https?:/.test(c[1])?`<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0].replace(/^Foto:\s*/,""))}</a>`:esc(c[0].replace(/^Foto:\s*/,""))}</li>`:""}).join("")+D.map((d,i)=>{const c=/^Foto:/.test(d[9]||"")?d[9].split(". ")[0]:"";return c&&!(d[10]||[]).some(([t])=>/^Foto:/.test(t))?`<li><b>${esc(lab(i))} · ${esc(d[1])}</b>${esc(c.replace(/^Foto:\s*/,""))}</li>`:""}).join("");
+$("infN").textContent=LEN?`${BD.length} sites in ${new Set(BD.map(d=>d[2])).size} countries, plus ${D.length-NB} precedents of reuse.`:`${BD.length} siti in ${new Set(BD.map(d=>d[2])).size} paesi, più ${D.length-NB} precedenti di riuso.`;
+$("infC").innerHTML=D.map((d,i)=>{const c=(d[10]||[]).find(([t])=>/^(Foto|Photo):/.test(t));return c?`<li><b>${esc(lab(i))} · ${esc(d[1])}</b>${/^https?:/.test(c[1])?`<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0].replace(/^(Foto|Photo):\s*/,""))}</a>`:esc(c[0].replace(/^(Foto|Photo):\s*/,""))}</li>`:""}).join("")+D.map((d,i)=>{const c=/^(Foto|Photo):/.test(d[9]||"")?d[9].split(". ")[0]:"";return c&&!(d[10]||[]).some(([t])=>/^(Foto|Photo):/.test(t))?`<li><b>${esc(lab(i))} · ${esc(d[1])}</b>${esc(c.replace(/^(Foto|Photo):\s*/,""))}</li>`:""}).join("");
 function infOpen(push){inf.hidden=false;inf.scrollTop=0;document.documentElement.style.overflow="hidden";if(push)history.pushState({...HS(),inf:1},"","#info");$("infX").focus()}
 function infShut(){inf.hidden=true;document.documentElement.style.overflow="";$("ifb").focus()}
 $("ifb").addEventListener("click",()=>infOpen(true));
@@ -597,7 +665,7 @@ function endLayout(){const M=MOB(),sc=bd.getBoundingClientRect().width/bd.offset
 const ease=t=>t<=0?0:t>=1?1:t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+(b-a)*t;
 let cur=null;   /* la schermata attiva, se c'è */
 function shell(dark){const ov=document.createElement("div");ov.className="intro";ov.setAttribute("role","presentation");
-  ov.innerHTML=`<div class="ph"></div><svg class="mo" xmlns="${NS}" aria-hidden="true"></svg><div class="sk">Tocca per entrare</div>`;
+  ov.innerHTML=`<div class="ph"></div><svg class="mo" xmlns="${NS}" aria-hidden="true"></svg><div class="sk">${tr("Tocca per entrare")}</div>`;
   if(!dark){ov.style.backgroundColor="rgba(0,0,0,0)";ov.querySelector(".ph").style.cssText="transition:none;opacity:0;transform:none"}
   document.body.appendChild(ov);H.classList.add("introing");H.style.overflow="hidden";
   const o={ov,ph:ov.querySelector(".ph"),sv:ov.querySelector("svg.mo"),sk:ov.querySelector(".sk"),p:0,raf:0,timers:[],ready:false};
