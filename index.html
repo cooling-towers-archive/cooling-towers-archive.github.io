@@ -547,7 +547,7 @@ g.beginPath();path(grat);g.strokeStyle="#1d1d1d";g.lineWidth=DPR;g.stroke();
 const has=new Set(Object.keys(byC).map(c=>EN[c]));
 const lit=[];for(const ft of feats){const n=ft.properties.name;g.beginPath();path(ft);g.fillStyle=has.has(n)?"#3b3b3b":"#232323";g.fill();const a=GA.get(n);if(a>.004)lit.push([ft,a])}
 /* paese scelto: il colore d'accento sale insieme al movimento del globo, con un alone morbido che sfuma sui vicini */
-for(const[ft,a]of lit){g.save();g.beginPath();path(ft);g.shadowColor=`rgba(200,255,0,${(.38*a).toFixed(3)})`;g.shadowBlur=16*DPR*a;g.fillStyle=mix(a);g.fill();g.shadowBlur=0;g.globalAlpha=.3*a;g.lineWidth=1.2*DPR;g.strokeStyle="#e9ff9a";g.stroke();g.restore()}
+for(const[ft,a]of lit){g.save();g.beginPath();path(ft);g.shadowColor=`rgba(200,255,0,${(.24*a).toFixed(3)})`;g.shadowBlur=9*DPR*a;g.fillStyle=mix(a);g.fill();g.shadowBlur=0;g.globalAlpha=.15*a;g.lineWidth=1*DPR;g.strokeStyle="#e9ff9a";g.stroke();g.restore()}
 g.beginPath();path(mesh);g.strokeStyle="#0a0a0a";g.lineWidth=1.2*DPR;g.stroke();
 g.beginPath();path(sph);g.strokeStyle="#3a3a3a";g.lineWidth=1.5*DPR;g.stroke();
 const h=Math.min(50,20*Math.pow(k,.42))*DPR*Math.max(.45,Math.min(1,R/1226));
@@ -556,7 +556,7 @@ if(hov>=0&&vis(LL[D[hov][0]])){const[x,y]=proj(LL[D[hov][0]]);const t=$("tip"),d
 const cw=W/DPR,tw=240,th=t.offsetHeight||250,px=x/DPR,ty=(y-h)/DPR;let L=Math.min(Math.max(px-tw/2,0),cw-tw),T=ty-th-12;if(T<0)T=y/DPR+12;
 t.style.left=L+"px";t.style.top=T+"px";t.hidden=false}else $("tip").hidden=true}
 function loop(ts){raf=0;if(!on)return;const dt=lt?Math.min(64,ts-lt):16;lt=ts;
-const tg=sel&&EN[sel];if(tg&&!GA.has(tg))GA.set(tg,0);for(const[n,a]of GA){const to=n===tg?1:0,v=RM?to:a+(to-a)*(1-Math.exp(-dt/240));Math.abs(v-to)<.003?(to?GA.set(n,1):GA.delete(n)):GA.set(n,v)}
+const tg=sel&&EN[sel];if(tg&&!GA.has(tg))GA.set(tg,0);for(const[n,a]of GA){const to=n===tg?1:0,v=RM?to:a+(to-a)*(1-Math.exp(-dt/(to?240:30)));Math.abs(v-to)<.003?(to?GA.set(n,1):GA.delete(n)):GA.set(n,v)}
 if(tw){if(tw.t0==null)tw.t0=ts;const u=Math.min(1,(ts-tw.t0)/tw.d),s0=Math.min(1,u/.14),e=(1-Math.pow(1-u,3))*s0*s0*(3-2*s0),c=tw.ip(e);rot=[-c[0],-c[1],0];k=Math.exp(Math.log(tw.k0)+(Math.log(tw.k1)-Math.log(tw.k0))*e);if(u>=1)tw=null}
 else if(!RM&&!sel&&!drag&&ts-idle>2500){rot[0]+=.06}
 draw();raf=requestAnimationFrame(loop)}
