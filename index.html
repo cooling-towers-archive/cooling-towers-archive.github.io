@@ -55,7 +55,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 @keyframes d2{0%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-160px,-120px) scale(1.15)}100%{transform:translate(120px,-40px) scale(1)}}
 </style>
 <div class="stage" id="stage"><div class="board" id="board">
-  <div class="meta" style="top:26px"><span>Cooling Towers Archive</span><span class="mr"><button type="button" class="ifb" id="ifb" aria-haspopup="dialog">Info</button><button type="button" class="vsw" id="vsw"></button></span><span class="a1m">A1 · 594 × 841 mm</span></div>
+  <div class="meta" style="top:26px"><span>Cooling Towers Archive</span><span class="mr"><a class="ifb" id="scb" href="scala/">Perry in scala</a><button type="button" class="ifb" id="ifb" aria-haspopup="dialog">Info</button><button type="button" class="vsw" id="vsw"></button></span><span class="a1m">A1 · 594 × 841 mm</span></div>
 
 
 <style>
@@ -362,7 +362,7 @@ const LTX={"Stati Uniti":"United States","Italia":"Italy","Regno Unito":"United 
 "Abbandonate":"Abandoned","Con riserva":"With reservations","Tutte":"All","Archivio":"Archive","Atlante":"Atlas","Riconvertite":"Converted",
 "Paese":"Country","Torri":"Towers","Altezza":"Height","Stato":"Status","Progetto":"Design","Anno":"Year","Uso":"Use",
 "Vedi la tavola A1":"View the A1 sheet","Torna alla versione schermo":"Back to the screen version","Tocca per entrare":"Tap to enter",
-"Fonti":"Sources","Fonti da aggiungere":"Sources to be added","verifica del":"checked on","Altre immagini su Google →":"More images on Google →","Guarda la torre in scala →":"See the tower to scale →",
+"Fonti":"Sources","Fonti da aggiungere":"Sources to be added","verifica del":"checked on","Altre immagini su Google →":"More images on Google →","Perry in scala":"Perry to scale","Guarda la torre in scala →":"See the tower to scale →",
 "Seleziona un paese sul globo o nell'elenco":"Select a country on the globe or in the list","centrale":"plant","centrali":"plants","siti":"sites","paesi":"countries","torri riconvertite":"converted towers",
 "Chiudi":"Close","Precedente":"Previous","Successiva":"Next","Scheda":"Entry","Scheda della torre":"Tower entry","Sezioni e stati":"Sections and statuses","Atlante delle centrali":"Atlas of the plants","Globo con le centrali; trascina per ruotare, rotella per ingrandire":"Globe with the plants; drag to rotate, scroll to zoom"};
 const tr=s=>LEN&&LTX[s]||s;
@@ -409,7 +409,7 @@ for(const d of D){const e=E[d[0]];d[3]=VF(d[3]);d[4]=VF(d[4]);if(d[9])d[9]=VF(d[
   if(!e)continue;const[n,,t,h,p,w,rows]=e;if(n)d[1]=n;if(t)d[3]=t;if(h)d[4]=h;if(p)d[6]=p;if(w)d[9]=w;if(rows&&d[11])d[11].rows=rows}
 document.documentElement.lang="en";
 for(const e of document.querySelectorAll("[aria-label]"))if(LTX[e.getAttribute("aria-label")])e.setAttribute("aria-label",LTX[e.getAttribute("aria-label")]);
-for(const id of ["lbG","lbS","sh"]){const e=document.getElementById(id);if(e&&LTX[e.textContent.trim()])e.textContent=LTX[e.textContent.trim()]}
+for(const id of ["lbG","lbS","sh","scb"]){const e=document.getElementById(id);if(e&&LTX[e.textContent.trim()])e.textContent=LTX[e.textContent.trim()]}
 document.querySelector("#inf .iw").innerHTML=`<h2 id="infT">Cooling Towers Archive</h2>
 <p class="lead">An archive of decommissioned cooling towers: abandoned, awaiting demolition, being demolished or converted. <span id="infN"></span></p>
 <section><h3>Project</h3><p>The archive is part of Stefano Usai's master's thesis in architecture (2026). <span class="ph">[description of the thesis project to be completed]</span></p></section>
