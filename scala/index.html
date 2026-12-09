@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perry in scala · Cooling Towers Archive</title>
+<meta name="description" content="La torre di raffreddamento di Perry (Ohio, 157 m) in scala: un iperboloide fatto di rette, confrontato con una persona, il Pantheon, la Elizabeth Tower e la piramide di Cheope.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://cooling-towers-archive.github.io/scala/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cooling Towers Archive">
+<meta property="og:title" content="Perry in scala · Cooling Towers Archive">
+<meta property="og:description" content="157 metri di rette: la torre di Perry confrontata con edifici noti.">
+<meta property="og:url" content="https://cooling-towers-archive.github.io/scala/">
+<meta property="og:image" content="https://cooling-towers-archive.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/xjd3hiq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* PAGINA "PERRY IN SCALA" del Cooling Towers Archive (si apre dalla scheda di Perry).
+   IDEA: fibre 3D che scendono in un fascio, si aprono, scorrono attorno alla base e, ruotando, si incrociano nell'iperboloide:
+   la torre è una superficie rigata. Poi la discesa a terra (una persona, 1,75 m) e la risalita fino a 157 m.
+   PALETTE del sito: nero, bianco caldo (--ink), cemento scuro per i cavi; acido solo per dati e punte luminose.
+   PAGINA come il sito: neue-haas-grotesk per i testi, Inter Tight per i numeri, Space Mono per le quote; grana; cursore a freccia acida con etichetta. */
+:root{color-scheme:dark;--bg:#000;--acc:#c8ff00;--ink:#f2efe9;--mute:#8a8580;--line:#262423;--ease:cubic-bezier(.16,1,.3,1)}
+::selection{background:var(--acc);color:#000}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:500 16px/1.5 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip}
+#run{height:900vh}
+.stage{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:5;left:clamp(14px,3vw,40px);right:clamp(14px,3vw,40px);top:24px;display:flex;justify-content:space-between;gap:16px;font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;pointer-events:none}
+.hud a{pointer-events:auto;color:var(--ink);text-decoration:none;transition:color .15s}
+.hud a:hover{color:var(--acc)}
+.hud a:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+.hud span:last-child{color:var(--mute)}
+.num{position:absolute;left:0;bottom:0;margin:0;pointer-events:none;font:900 var(--fs,36vh)/.74 'Inter Tight',sans-serif;letter-spacing:-.075em;white-space:nowrap;font-variant-numeric:tabular-nums;transform:translate(-.05em,.11em)}
+.num .v{color:var(--acc);position:relative}
+.num .e{position:absolute;left:0;bottom:0;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.num small{font-size:.3em;letter-spacing:-.02em;margin-left:.05em}
+.cap{position:absolute;right:clamp(14px,3vw,40px);bottom:clamp(18px,4vh,40px);width:min(36ch,40vw);margin:0;text-align:right;font:500 15px/1.5 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);pointer-events:none;text-wrap:pretty}
+.cap p{margin:0;position:absolute;right:0;bottom:0;width:100%;opacity:0;transform:translateY(6px);transition:opacity .16s ease-in,transform .16s ease-in}
+.cap p.on{opacity:1;transform:none;transition:opacity .45s var(--ease) .1s,transform .45s var(--ease) .1s}
+.cap b{display:block;font:700 clamp(24px,2.6vw,40px)/.95 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:12px;text-wrap:balance}
+.cap em{font:700 .86em 'Space Mono',monospace;font-style:normal;color:var(--acc)}
+.hint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font:600 13px/1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);transition:opacity .3s var(--ease)}
+@media (max-width:699px),(orientation:portrait) and (max-width:1100px){
+  .num{--fs:24vh}
+  .hud span:last-child{display:none}
+  .hud{top:18px;font-size:11px}
+  .hint{top:18px;font-size:11px;left:auto;right:14px;transform:none}
+  .cap{left:14px;right:14px;width:auto;top:46px;bottom:auto;text-align:left;font-size:14px}
+  .cap p{top:0;bottom:auto}
+  .cap b{font-size:22px;margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.cap p{transition:none}.grain{animation:none!important}}
+/* grana del sito, sopra tutto */
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");animation:gr .9s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+/* cursore del sito: freccia acida con contorno bianco, più l'etichetta nera che qui segna la quota sotto il puntatore */
+@media (hover:hover) and (pointer:fine){html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4.6 3.2C3.7 2.8 2.8 3.7 3.2 4.6l8.1 19.6c.4 1 1.9 1 2.2-.1l2.3-6.9c.1-.4.4-.7.8-.8l6.9-2.3c1.1-.3 1.1-1.8.1-2.2z' fill='%23c8ff00' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4,auto}}
+#ret{position:fixed;left:0;top:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .12s;color:var(--acc)}
+#ret.on{opacity:1}
+#ret .rl{position:absolute;left:20px;top:24px;white-space:nowrap;font:700 10px/1 "Space Mono",monospace;letter-spacing:.04em;text-transform:uppercase;background:#000;padding:4px 6px;transform-origin:0 0;font-variant-numeric:tabular-nums}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<div class="stage">
+  <canvas id="g"></canvas>
+  <canvas id="c"></canvas>
+  <div class="hud"><a href="../#perry" id="back">Cooling Towers Archive</a><span id="hudR">Perry · Ohio, USA · 157 m</span></div>
+  <p class="num" id="num"><span class="v" id="v">157<small>m</small></span></p>
+  <div class="cap" id="cap">
+    <p data-a="0" data-b=".24" id="c0"><b>157 metri di rette</b>Prendi un anello di aste dritte e ruota la sommità rispetto alla base: le aste restano dritte, ma insieme disegnano il guscio curvo. È un iperboloide.</p>
+    <p data-a=".28" data-b=".42" id="c1"><b>A terra</b>Una persona è alta <em>1,75 m</em>. Da qui il guscio comincia a <em>8,6 m</em>, sopra i pilastri a X.</p>
+    <p data-a=".44" data-b=".86" id="c2"><b>Sali</b>Gli anelli segnano l'altezza di edifici noti, misurata sul guscio.</p>
+    <p data-a=".88" data-b="1.01" id="c3"><b>Più alta di Cheope</b>157 m: <em>18,5 m</em> più della piramide (138,5 m), quasi il doppio della Elizabeth Tower (96 m).</p>
+  </div>
+  <div class="hint" id="hint">Scorri</div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div id="ret" aria-hidden="true"><div class="rl" id="retL"></div></div>
+<div id="run"></div>
+<script type="module">
+import * as THREE from "three";
+import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
+import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+import {Pass,FullScreenQuad} from "three/addons/postprocessing/Pass.js";
+const H=157, LEG=.055*H, R0=.39*H, ZT=.8*H, RT=.25*H, CC=ZT/Math.sqrt((R0/RT)**2-1);
+const r=z=>RT*Math.sqrt(1+((z-ZT)/CC)**2);
+const S0=(LEG-ZT)/CC, S1=(H-ZT)/CC;
+const NL=48;                       // tubi per famiglia
+const SA=(0-ZT)/CC;                // le rette scendono fino al suolo
+const RND=(()=>{let x=20261209;const rn=()=>{x|=0;x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};return Array.from({length:NL*2},()=>[rn(),rn(),rn(),rn(),rn()])})();
+const TILT=.13;                    // vista appena dall'alto: gli anelli diventano ellissi
+const LEN=!/^it\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"it");
+const dec=t=>LEN?t.replace(/(\d),(\d)/g,'$1.$2'):t;
+const REFS_EN={'Palazzo di 10 piani':['10-storey building','10 storeys'],'Pantheon':['Pantheon','Pantheon'],'Elizabeth Tower':['Elizabeth Tower','Big Ben'],'Piramide di Cheope':['Great Pyramid of Giza','Great Pyramid']};
+const REFS=[
+  {h:32,n:'Palazzo di 10 piani',m:'10 piani',d:'32 m'},
+  {h:43.3,n:'Pantheon',m:'Pantheon',d:'43,3 m'},
+  {h:96,n:'Elizabeth Tower',m:'Big Ben',d:'96 m'},
+  {h:138.5,n:'Piramide di Cheope',m:'Cheope',d:'138,5 m'},
+];
+const ACC='#c8ff00';
+const cv=document.getElementById('c'), cx=cv.getContext('2d');
+let W=0,Hh=0,DPR=1;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*DPR;cv.height=Hh*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',()=>{size();if(T3)T3.size();dirty=true});size();
+
+/* ---------- 3D: fibre ottiche, come il video di riferimento ----------
+   1) un fascio spesso di cavi scuri e lucidi pende in diagonale dall'alto, le punte tagliate brillano;
+   2) il fascio si apre a frusta; 3) le fibre si staccano e scorrono in un flusso dorato con scia, girando attorno alla torre;
+   4) si posano e ruotano: incrociandosi formano l'iperboloide. Le fibre si piegano: la testa guida, la coda segue. */
+const gl3=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+function make3d(){
+const gcv=document.getElementById('g');
+const ren=new THREE.WebGLRenderer({canvas:gcv,antialias:true});ren.setClearColor(0x000000,1);
+const scene=new THREE.Scene();
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,1,6000);cam.position.set(0,0,3000);
+const ct0=Math.cos(TILT),st0=Math.sin(TILT);
+const grp=new THREE.Group();grp.matrixAutoUpdate=false;
+grp.matrix.set(1,0,0,0, 0,st0,ct0,R0*st0, 0,-ct0,st0,0, 0,0,0,1);scene.add(grp);
+const NT=NL*2, M=34, SEG=12, RINGS=M+2, VPS=RINGS*SEG;
+const POS=new Float32Array(NT*VPS*3), NOR=new Float32Array(NT*VPS*3), AV=new Float32Array(NT*VPS), AG=new Float32Array(NT*VPS), AL=new Float32Array(NT*VPS), AS=new Float32Array(NT*VPS), AC=new Float32Array(NT*VPS);
+const IDX=[];
+for(let j=0;j<NT;j++){const b=j*VPS;
+  for(let q=0;q<RINGS;q++){const sg=q===0?0:q===RINGS-1?1:(q-1)/(M-1);for(let c=0;c<SEG;c++){const v=b+q*SEG+c;AV[v]=sg;AS[v]=RND[j][4];AC[v]=(q===0||q===RINGS-1)?1:0}}
+  for(let q=0;q<RINGS-1;q++)for(let c=0;c<SEG;c++){const a=b+q*SEG+c,bb=b+q*SEG+(c+1)%SEG;IDX.push(a,a+SEG,bb,bb,a+SEG,bb+SEG)}}
+const geo=new THREE.BufferGeometry();
+const dyn=a=>a.setUsage(THREE.DynamicDrawUsage);
+const gP=dyn(new THREE.BufferAttribute(POS,3)),gN=dyn(new THREE.BufferAttribute(NOR,3)),gG=dyn(new THREE.BufferAttribute(AG,1)),gL=dyn(new THREE.BufferAttribute(AL,1));
+geo.setAttribute('position',gP);geo.setAttribute('normal',gN);geo.setAttribute('aV',new THREE.BufferAttribute(AV,1));geo.setAttribute('aCap',new THREE.BufferAttribute(AC,1));
+geo.setAttribute('aGlow',gG);geo.setAttribute('aLen',gL);geo.setAttribute('aSeed',new THREE.BufferAttribute(AS,1));geo.setIndex(IDX);
+const mat=new THREE.ShaderMaterial({
+  uniforms:{uR0:{value:R0},uSettle:{value:0},uBody:{value:new THREE.Color(.05,.049,.046)},uGold:{value:new THREE.Color(.86,.84,.79)},uTip:{value:new THREE.Color(.62,.95,0.0)}},
+  vertexShader:`attribute float aGlow;attribute float aSeed;attribute float aLen;attribute float aV;attribute float aCap;uniform float uR0;
+    varying vec3 vN;varying float vFront;varying float vGlow;varying float vY;varying float vL;varying float vCap;varying vec3 vVd;
+    void main(){vFront=clamp((uR0-position.y)/(2.0*uR0),0.0,1.0);
+      vN=normalize(normalMatrix*normal);vGlow=aGlow;vY=aV*aLen;vL=aLen;vCap=aCap;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`uniform vec3 uBody;uniform vec3 uGold;uniform vec3 uTip;uniform float uSettle;
+    varying vec3 vN;varying float vFront;varying float vGlow;varying float vY;varying float vL;varying float vCap;
+    void main(){
+      vec3 n=normalize(vN);
+      vec3 Ld=normalize(vec3(-.45,.65,.6));
+      float dif=max(dot(n,Ld),0.0);
+      float spec=pow(max(dot(reflect(-Ld,n),vec3(0,0,1)),0.0),38.0);   // cavo lucido
+      float rim=pow(1.0-abs(n.z),2.5);
+      float ends=exp(-vY/2.2)+exp(-(vL-vY)/2.2);                     // la luce esce dalle punte
+      vec3 c=uBody*(.35+1.4*dif)+vec3(.95,.94,.9)*spec*.8+uGold*rim*.22;
+      c+=uGold*(vGlow*.7+uSettle*.16)*(.35+.65*abs(n.z));              // in volo la fibra si accende di bianco caldo
+      c+=uTip*ends*(.9+1.6*vGlow);
+      c=mix(c,uTip*2.2+vec3(.85,1.,.6)*.35,clamp(vCap*3.0,0.0,1.0));    // punta tagliata: disco luminoso acido
+      c*=mix(.16,1.0,pow(vFront,1.1));
+      gl_FragColor=vec4(c,1.0);}`
+});
+const tubes=new THREE.Mesh(geo,mat);tubes.frustumCulled=false;grp.add(tubes);
+// scintille lungo le fibre
+const NSP=NT*4, SPP=new Float32Array(NSP*3), SPA=new Float32Array(NSP), SPI=[];
+for(let i=0;i<NSP;i++)SPI.push([i%NT,Math.floor(RND[i%NT][(i>>3)%5]*M*.9),RND[(i*7)%NT][(i*3)%5]]);
+const spG=new THREE.BufferGeometry();const spP=dyn(new THREE.BufferAttribute(SPP,3)),spA=dyn(new THREE.BufferAttribute(SPA,1));
+spG.setAttribute('position',spP);spG.setAttribute('aA',spA);
+const spM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uS:{value:6}},
+  vertexShader:`attribute float aA;varying float vA;uniform float uS;void main(){vA=aA;gl_PointSize=uS*(.5+aA);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(.88,1.,.55)*a*vA*1.4,1.);}`});
+const sparks=new THREE.Points(spG,spM);sparks.frustumCulled=false;grp.add(sparks);
+// scia di movimento (afterimage): solo mentre le fibre volano
+class Trail extends Pass{constructor(){super();const o={type:THREE.HalfFloatType};this.a=new THREE.WebGLRenderTarget(1,1,o);this.b=new THREE.WebGLRenderTarget(1,1,o);
+  this.m=new THREE.ShaderMaterial({uniforms:{tOld:{value:null},tNew:{value:null},damp:{value:0}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+    fragmentShader:`uniform sampler2D tOld;uniform sampler2D tNew;uniform float damp;varying vec2 vUv;void main(){vec4 o=texture2D(tOld,vUv)*damp;vec4 n=texture2D(tNew,vUv);gl_FragColor=max(n,o);}`});
+  this.q=new FullScreenQuad(this.m);this.cm=new THREE.MeshBasicMaterial();this.cq=new FullScreenQuad(this.cm);}
+  render(r,w,rd){this.m.uniforms.tOld.value=this.a.texture;this.m.uniforms.tNew.value=rd.texture;r.setRenderTarget(this.b);this.q.render(r);
+    this.cm.map=this.b.texture;r.setRenderTarget(this.renderToScreen?null:w);this.cq.render(r);const t=this.a;this.a=this.b;this.b=t;}
+  setSize(w,h){this.a.setSize(w,h);this.b.setSize(w,h)}}
+const comp=new EffectComposer(ren);comp.addPass(new RenderPass(scene,cam));
+const trail=new Trail();comp.addPass(trail);
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.9,.45,.5);comp.addPass(bloom);comp.addPass(new OutputPass());
+function size3(){ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(W,Hh,false);comp.setPixelRatio(Math.min(2,devicePixelRatio||1));comp.setSize(W,Hh);bloom.resolution.set(W/2,Hh/2)}
+size3();
+const expo=t=>t>=1?1:(1-Math.pow(2,-10*t))/(1-Math.pow(2,-10));
+const CEN=new Float32Array(M*3), ALLC=new Float32Array(NT*M*3);
+// asse del fascio: dalle punte (in basso a destra) verso la radice (in alto a sinistra, fuori schermo)
+const AX=(()=>{const x=-.42,z=1,l=Math.hypot(x,z);return [x/l,0,z/l]})(), E1=[0,1,0], E2=[AX[2],0,-AX[0]];
+function tubes3(s,k,gy,ox,p){
+  cam.left=-ox/k;cam.right=(W-ox)/k;cam.top=gy/k;cam.bottom=(gy-Hh)/k;cam.updateProjectionMatrix();
+  const b_=s.build, splay=io(seg(b_,.02,.16)), fly=seg(b_,.1,.82);
+  const RTOP=r(H), AB=Math.atan(SA), AT=Math.atan(S1);
+  const LAG=.09, DUR=.2, BL=H*1.5;
+  const rMin=1.6/k;
+  let j=0;
+  for(let f=-1;f<=1;f+=2){
+    for(let i=0;i<NL;i++,j++){
+      const R=RND[j], on=(i+(f>0?0:.5))/NL;
+      const t=on*Math.PI*2+s.rot*f;
+      const ord=on*.6+R[0]*.08;
+      const ts=.1+(ord+LAG+DUR)*.72+.02, tw=io(seg(b_,ts,ts+.16));
+      const tb=t+f*AB*tw, tt=t+f*AT*tw;
+      const A1x=R0*Math.cos(tb),A1y=R0*Math.sin(tb), B1x=RTOP*Math.cos(tt),B1y=RTOP*Math.sin(tt);
+      // posto nel fascio: disco di raggio ~20 m attorno all'asse, punte tagliate a lunghezze diverse
+      const ra=Math.sqrt(R[1])*30, th=R[2]*Math.PI*2, cu=Math.cos(th)*ra, cv_=Math.sin(th)*ra, cut=R[3]*14;
+      const Hx=R0*.75, Hy=-R0*.1, Hz=H*.5;
+      let gl=0, lt0=0;
+      for(let m=0;m<M;m++){
+        const sg=m/(M-1);
+        const lt=cl((fly-ord-sg*LAG)/DUR), e=expo(lt);
+        if(m===0){lt0=lt;gl=lt<=0?0:lt<1?Math.sin(Math.PI*Math.min(1,lt*1.25)):0}
+        // fascio: lungo l'asse, aperto a frusta dalle punte (la radice resta stretta)
+        const sp=1+splay*2.6*Math.pow(1-sg,2);
+        const d=cut+sg*BL, bend=Math.sin(Math.PI*sg)*8;
+        const Sx=Hx+AX[0]*d+(E1[0]*cv_+E2[0]*cu)*sp+bend*.4, Sy=Hy+AX[1]*d+(E1[1]*cv_+E2[1]*cu)*sp, Sz=Hz+AX[2]*d+(E1[2]*cv_+E2[2]*cu)*sp;
+        const Ex=A1x+(B1x-A1x)*sg, Ey=A1y+(B1y-A1y)*sg, Ez=H*sg;
+        const rS=Math.hypot(Sx,Sy), aS=Math.atan2(Sy,Sx), rE=Math.hypot(Ex,Ey), aE=Math.atan2(Ey,Ex);
+        let dA=aE-aS; while(dA<0)dA+=Math.PI*2; while(dA>Math.PI*2)dA-=Math.PI*2;
+        const rr=rS+(rE-rS)*e+Math.sin(Math.PI*e)*R0*.5, aa=aS+dA*e, zz=Sz+(Ez-Sz)*e;
+        CEN[m*3]=rr*Math.cos(aa);CEN[m*3+1]=rr*Math.sin(aa);CEN[m*3+2]=zz;
+      }
+      ALLC.set(CEN,j*M*3);
+      // spessore: grosso nel fascio, più sottile in volo e a riposo
+      const rad=Math.max(rMin, 2.8-2.1*expo(lt0)-.3*gl);
+      let nx=0,ny=1,nz=0,len=0;
+      const b=j*VPS;
+      for(let q=0;q<RINGS;q++){
+        const m=q===0?0:q===RINGS-1?M-1:q-1;
+        const m0=Math.max(0,m-1),m1=Math.min(M-1,m+1);
+        let tx=CEN[m1*3]-CEN[m0*3],ty=CEN[m1*3+1]-CEN[m0*3+1],tz=CEN[m1*3+2]-CEN[m0*3+2];const tl=Math.hypot(tx,ty,tz)||1;tx/=tl;ty/=tl;tz/=tl;
+        const dd=nx*tx+ny*ty+nz*tz;nx-=dd*tx;ny-=dd*ty;nz-=dd*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-4){nx=1;ny=0;nz=0;nl=1}nx/=nl;ny/=nl;nz/=nl;
+        const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx;
+        if(q>1&&q<RINGS-1)len+=Math.hypot(CEN[m*3]-CEN[(m-1)*3],CEN[m*3+1]-CEN[(m-1)*3+1],CEN[m*3+2]-CEN[(m-1)*3+2]);
+        const cap=(q===0||q===RINGS-1), sgn=q===0?-1:1;
+        for(let c=0;c<SEG;c++){
+          const ph=c/SEG*Math.PI*2,co=Math.cos(ph),si=Math.sin(ph);
+          const ox_=co*nx+si*bx,oy_=co*ny+si*by,oz_=co*nz+si*bz,vi=(b+q*SEG+c)*3;
+          const rq=cap?0:rad;
+          POS[vi]=CEN[m*3]+ox_*rq+(cap?sgn*tx*.02:0);POS[vi+1]=CEN[m*3+1]+oy_*rq+(cap?sgn*ty*.02:0);POS[vi+2]=CEN[m*3+2]+oz_*rq+(cap?sgn*tz*.02:0);
+          if(cap){NOR[vi]=sgn*tx;NOR[vi+1]=sgn*ty;NOR[vi+2]=sgn*tz}else{NOR[vi]=ox_;NOR[vi+1]=oy_;NOR[vi+2]=oz_}
+        }
+      }
+      for(let v=b;v<b+VPS;v++){AL[v]=len;AG[v]=gl}
+    }
+  }
+  // dischi delle punte: chiudo l'anello con un ventaglio (indici già presenti: l'anello 0 coincide con l'anello 1 → disco)
+  for(let i=0;i<NSP;i++){const [jj,mm,ph]=SPI[i];const o=(jj*M+mm)*3;SPP[i*3]=ALLC[o];SPP[i*3+1]=ALLC[o+1];SPP[i*3+2]=ALLC[o+2];
+    const tw_=.5+.5*Math.sin(p*90+ph*40);SPA[i]=(1-seg(b_,.6,1)*.85)*tw_*tw_}
+  spP.needsUpdate=true;spA.needsUpdate=true;spM.uniforms.uS.value=Math.min(9,Math.max(4,k*1.2))*Math.min(2,devicePixelRatio||1);
+  gP.needsUpdate=true;gN.needsUpdate=true;gG.needsUpdate=true;gL.needsUpdate=true;
+  mat.uniforms.uSettle.value=seg(b_,.8,1);
+  trail.m.uniforms.damp.value=(b_>.08&&b_<.97&&!red)?.78:0;
+  bloom.strength=.9*Math.sqrt(Math.min(1,5/k));
+  comp.render();
+}
+return {draw:tubes3,size:size3};
+}
+let T3=null;try{if(gl3)T3=make3d()}catch(e){T3=null}
+// senza WebGL: la stessa torre, a linee, disegnata in 2D (mai un fondo vuoto)
+function lines2d(s,k,gy,ox,P){
+  const RTOP=r(H),AB=Math.atan(SA),AT=Math.atan(S1);
+  for(let f=-1;f<=1;f+=2)for(let i=0;i<NL;i++){
+    const t=(i+(f>0?0:.5))/NL*Math.PI*2+s.rot*f,tb=t+f*AB,tt=t+f*AT;
+    const A=P(R0*Math.cos(tb),R0*Math.sin(tb),0),B=P(RTOP*Math.cos(tt),RTOP*Math.sin(tt),H);
+    const yy=(R0*Math.sin(tb)+RTOP*Math.sin(tt))/2,front=cl((R0-yy)/(2*R0));
+    cx.strokeStyle=`rgba(242,239,233,${(.08+.8*Math.pow(front,1.4)).toFixed(3)})`;cx.lineWidth=cl(k*.6,1,6);
+    cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();
+  }
+}
+
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerpLog=(a,b,t)=>Math.exp(Math.log(a)+(Math.log(b)-Math.log(a))*t);
+
+/* stato in funzione dello scorrimento p∈[0,1] */
+function state(p){
+  const full=H*1.2, low=12;
+  let V;
+  if(p<.24) V=full;
+  else if(p<.34) V=lerpLog(full,low,io(seg(p,.24,.34)));
+  else if(p<.42) V=low;
+  else if(p<.88){const t=seg(p,.42,.88);V=lerpLog(low,full,t*t*(3-2*t)*.35+t*.65)}
+  else V=full;
+  return {V, build:red?1:seg(p,.005,.21), rot:p*.9};
+}
+
+function draw(p){
+  const s=state(p), V=s.V;
+  const mob=W<700||(Hh>W*1.15&&W<=1100);
+  const k=(mob?Math.min(Hh*.6,W*.56/(2*R0)*H*1.2):Hh*.8)/V;   // pixel per metro
+  const gy=Hh*(mob?.86:.88);                        // quota del terreno sullo schermo
+  const ox=mob?W*.36:W*.57;
+  const ct=Math.cos(TILT), st=Math.sin(TILT);
+  const P=(x,y,z)=>[ox+x*k, gy-(z*ct+(y+R0)*st)*k];   // il punto più vicino della base sta sulla linea di terra
+  cx.clearRect(0,0,W,Hh);
+
+  // terreno: una linea
+  cx.strokeStyle='#262423';cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(0,gy+.5);cx.lineTo(W,gy+.5);cx.stroke();
+
+  if(T3)T3.draw(s,k,gy,ox,p);else{document.getElementById('g').style.display='none';lines2d(s,k,gy,ox,P)}
+
+  // DATI in acido
+  KK=k;GY=gy;KK_SET=true;
+  const vis=gy/k;
+  const ell=(z,rad,alpha,lwid)=>{
+    for(const [a0,al] of [[0,.3],[Math.PI,1]]){      // metà dietro tenue, metà davanti piena; sotto, un filo nero la stacca dalle fibre
+      cx.beginPath();
+      for(let j=0;j<=64;j++){const a=a0+j/64*Math.PI;const q=P(rad*Math.cos(a),rad*Math.sin(a),z);j?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])}
+      cx.globalAlpha=alpha*al*.75;cx.strokeStyle='#000';cx.lineWidth=lwid+3;cx.stroke();
+      cx.globalAlpha=alpha*al;cx.strokeStyle=ACC;cx.lineWidth=lwid;cx.stroke();
+    }
+    cx.globalAlpha=1;
+  };
+  const label=(x,y,n,d,alpha)=>{
+    cx.globalAlpha=alpha;cx.fillStyle=ACC;cx.strokeStyle='rgba(0,0,0,.85)';cx.lineJoin='round';cx.lineWidth=5;
+    cx.font=`900 ${mob?13:Math.round(cl(W*.013,13,19))}px 'Inter Tight',sans-serif`;cx.textBaseline='alphabetic';
+    cx.strokeText(n.toUpperCase(),x,y-4);cx.fillText(n.toUpperCase(),x,y-4);
+    cx.font=`700 ${mob?10:11}px 'Space Mono',monospace`;cx.strokeText(d,x,y+11);cx.fillText(d,x,y+11);
+    cx.globalAlpha=1;
+  };
+  // persona: solo una linea a 1,75 m e il nome
+  const pa=seg(p,.3,.34)*(1-seg(p,.52,.62));
+  if(pa>0){
+    const y=P(0,-R0,1.75)[1];
+    cx.globalAlpha=pa;cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);
+    cx.strokeStyle='rgba(0,0,0,.8)';cx.lineWidth=4.5;cx.stroke();cx.strokeStyle=ACC;cx.lineWidth=1.5;cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;
+    label(mob?W*.5:W*.42,y,LEN?'A person':'Una persona',dec('1,75 m'),pa);
+  }
+  const LB=[];
+  // anelli dei riferimenti: compaiono quando la loro quota entra nel campo
+  for(const R of REFS){
+    const on=cl((vis/R.h-1.02)/.12)*seg(p,.42,.48);
+    if(on<=0)continue;
+    const rad=r(R.h);
+    ell(R.h,rad,on*.9,cl(k*.05,1,2));
+    const q=P(rad,0,R.h);
+    LB.push([Math.min(q[0]+(mob?8:14),W-(mob?84:200)),q[1],LEN?REFS_EN[R.n][mob?1:0]:(mob?R.m:R.n),dec(R.d),on]);
+  }
+  // coronamento: 157 m
+  const ca=seg(p,.84,.9)+(p<.24?seg(p,.18,.22):0)*(1-seg(p,.24,.28));
+  if(ca>0){ell(H,r(H),ca,2);const q=P(r(H),0,H);LB.push([Math.min(q[0]+(mob?8:14),W-(mob?84:200)),q[1],'Perry','157 m',ca])}
+  LB.sort((a,b)=>a[1]-b[1]);
+  let last=-1e9;const gap=mob?30:34;
+  for(const L of LB){if(L[1]<last+gap)L[1]=last+gap;last=L[1];L[4]*=cl((L[1]-(mob?150:70))/40);label(...L)}
+
+  // numero: quota visibile sopra il terreno
+  const val=Math.min(H,vis);
+  setNum(val);
+}
+function clamp(x){return x}
+const vEl=document.getElementById('v');let lastNum='';
+function fmt(m){return m<10?dec(m.toFixed(1).replace('.',',')):Math.round(m)+''}
+function setNum(m){const t=fmt(m);if(t!==lastNum){vEl.innerHTML=t+'<small>m</small>';lastNum=t}}
+if(LEN){document.documentElement.lang='en';document.title='Perry to scale · Cooling Towers Archive';
+  const E={c0:'<b>157 metres of straight lines</b>Take a ring of straight rods and turn the top against the base: the rods stay straight, but together they draw the curved shell. It is a hyperboloid.',
+    c1:'<b>On the ground</b>A person is <em>1.75 m</em> tall. From here the shell starts at <em>8.6 m</em>, above the X-shaped columns.',
+    c2:'<b>Go up</b>The rings mark the height of well-known buildings, measured on the shell.',
+    c3:'<b>Taller than the Great Pyramid</b>157 m: <em>18.5 m</em> more than the pyramid (138.5 m), almost twice the Elizabeth Tower (96 m).'};
+  for(const k in E)document.getElementById(k).innerHTML=E[k];document.getElementById('hint').textContent='Scroll';}
+const caps=[...document.querySelectorAll('.cap p')];
+{const ret=document.getElementById('ret'),rl=document.getElementById('retL'),FP=matchMedia('(hover:hover) and (pointer:fine)');let x=0,y=0,cx_=0,cy_=0,raf=0,shown=false,sc=0;
+  const G='0123456789/–·M#',W0=LEN?'HEIGHT':'QUOTA';
+  const scr=t=>{if(red){rl.textContent=t;return}const id=++sc,t0=performance.now();const st=()=>{if(id!==sc)return;const q=Math.min(1,(performance.now()-t0)/260),n=Math.floor(q*t.length);rl.textContent=t.slice(0,n)+[...t.slice(n)].map(c=>c===' '?' ':G[Math.random()*G.length|0]).join('');if(q<1)requestAnimationFrame(st)};st()};
+  const txt=()=>{const z=(GY-y)/(KK*Math.cos(TILT));return z<0||z>H*1.25?null:`${W0} · ${z<10?dec(z.toFixed(1).replace('.',',')):Math.round(z)} M`};
+  const loop=()=>{const k=red?1:.3,dx=x-cx_;cx_+=dx*k;cy_+=(y-cy_)*k;ret.style.transform=`translate(${cx_}px,${cy_}px)`;rl.style.rotate=red?'0deg':Math.max(-8,Math.min(8,dx*.25))+'deg';raf=Math.abs(x-cx_)+Math.abs(y-cy_)>.3?requestAnimationFrame(loop):(rl.style.rotate='0deg',0)};
+  addEventListener('pointermove',e=>{if(!FP.matches||e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;
+    if(e.target.closest&&e.target.closest('a,.hud')||!KK_SET){ret.classList.remove('on');shown=false;return}
+    const t=txt();if(!t){ret.classList.remove('on');shown=false;return}
+    if(!shown){shown=true;cx_=x;cy_=y;ret.classList.add('on');scr(t)}else if(sc&&rl.textContent.indexOf('#')<0)rl.textContent=t;
+    if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+  document.addEventListener('pointerleave',()=>{ret.classList.remove('on');shown=false});
+  addEventListener('scroll',()=>{if(shown){const t=txt();if(t)rl.textContent=t;else{ret.classList.remove('on');shown=false}}},{passive:true});}
+const hint=document.getElementById('hint');
+let cur=0,tgt=0;
+var KK=1,GY=0,KK_SET=false;
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function readScroll(){const m=document.documentElement.scrollHeight-innerHeight;tgt=m>0?scrollY/m:0}
+addEventListener('scroll',readScroll,{passive:true});
+let lastT=performance.now(),drawn=-1,tail=0;
+function tick(now){
+  const dt=Math.min(64,now-lastT);lastT=now;
+  cur+= red? (tgt-cur) : (tgt-cur)*(1-Math.exp(-dt/150));
+  if(Math.abs(tgt-cur)<1e-5)cur=tgt;
+  if(cur!==drawn){drawn=cur;tail=40}               // la scia ha bisogno di qualche fotogramma per spegnersi
+  if(tail>0||dirty){tail--;dirty=false;draw(cur)}
+  for(const c of caps){const a=+c.dataset.a,b=+c.dataset.b;c.classList.toggle('on',cur>=a&&cur<b)}
+  hint.style.opacity=cur<.02?1:0;
+  requestAnimationFrame(tick);
+}
+var dirty=true;addEventListener('resize',()=>{dirty=true});
+if(location.hash.startsWith('#p=')){tgt=cur=parseFloat(location.hash.slice(3))||0;scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*tgt)}
+readScroll();cur=tgt;
+document.fonts.ready.then(()=>{dirty=true});
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

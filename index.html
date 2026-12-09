@@ -257,6 +257,7 @@ html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
 .lb .ctl{position:absolute;bottom:20px;right:24px;display:flex;gap:6px}
 .lb .ctl button{all:unset;width:44px;height:44px;display:grid;place-items:center;color:#fff;font:700 20px "Space Mono",monospace;cursor:pointer}
 .lb .ctl button:focus-visible{outline:1px solid var(--acc)}
+#lbS{color:var(--acc)}#lbS:hover{color:#fff}#lbS[hidden]{display:none}#lbS:not([hidden])+#lbG{margin-top:12px}
 @media(max-width:760px){.lb{grid-template-columns:1fr;grid-template-rows:max-content max-content;align-content:start;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.lb figure{padding:60px 12px 8px;border:0;min-height:auto}.lb .tx{min-height:auto}.lb figure img{max-height:52vh}.lb .tx{padding:16px 16px 96px;overflow:visible}.lb a{margin-top:18px}.lb .ctl{position:fixed;left:0;right:0;bottom:0;justify-content:flex-end;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000 45%);z-index:2}}
 .grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");animation:gr .9s steps(4) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
@@ -282,7 +283,7 @@ html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Scheda della torre">
   <figure><img id="lbI" alt=""></figure>
-  <div class="tx"><div class="ix" id="lbN"></div><h3 id="lbT"></h3><dl id="lbD"></dl><p id="lbP"></p><p id="lbW" class="wr"></p><p id="lbF" class="src"></p><a id="lbG" href="#" target="_blank" rel="noopener">Altre immagini su Google →</a></div>
+  <div class="tx"><div class="ix" id="lbN"></div><h3 id="lbT"></h3><dl id="lbD"></dl><p id="lbP"></p><p id="lbW" class="wr"></p><p id="lbF" class="src"></p><a id="lbS" href="scala/" hidden>Guarda la torre in scala →</a><a id="lbG" href="#" target="_blank" rel="noopener">Altre immagini su Google →</a></div>
   <div class="ctl"><button type="button" id="lbPv" aria-label="Precedente">←</button><button type="button" id="lbNx" aria-label="Successiva">→</button><button type="button" id="lbX" aria-label="Chiudi">×</button></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
@@ -361,7 +362,7 @@ const LTX={"Stati Uniti":"United States","Italia":"Italy","Regno Unito":"United 
 "Abbandonate":"Abandoned","Con riserva":"With reservations","Tutte":"All","Archivio":"Archive","Atlante":"Atlas","Riconvertite":"Converted",
 "Paese":"Country","Torri":"Towers","Altezza":"Height","Stato":"Status","Progetto":"Design","Anno":"Year","Uso":"Use",
 "Vedi la tavola A1":"View the A1 sheet","Torna alla versione schermo":"Back to the screen version","Tocca per entrare":"Tap to enter",
-"Fonti":"Sources","Fonti da aggiungere":"Sources to be added","verifica del":"checked on","Altre immagini su Google →":"More images on Google →",
+"Fonti":"Sources","Fonti da aggiungere":"Sources to be added","verifica del":"checked on","Altre immagini su Google →":"More images on Google →","Guarda la torre in scala →":"See the tower to scale →",
 "Seleziona un paese sul globo o nell'elenco":"Select a country on the globe or in the list","centrale":"plant","centrali":"plants","siti":"sites","paesi":"countries","torri riconvertite":"converted towers",
 "Chiudi":"Close","Precedente":"Previous","Successiva":"Next","Scheda":"Entry","Scheda della torre":"Tower entry","Sezioni e stati":"Sections and statuses","Atlante delle centrali":"Atlas of the plants","Globo con le centrali; trascina per ruotare, rotella per ingrandire":"Globe with the plants; drag to rotate, scroll to zoom"};
 const tr=s=>LEN&&LTX[s]||s;
@@ -408,7 +409,7 @@ for(const d of D){const e=E[d[0]];d[3]=VF(d[3]);d[4]=VF(d[4]);if(d[9])d[9]=VF(d[
   if(!e)continue;const[n,,t,h,p,w,rows]=e;if(n)d[1]=n;if(t)d[3]=t;if(h)d[4]=h;if(p)d[6]=p;if(w)d[9]=w;if(rows&&d[11])d[11].rows=rows}
 document.documentElement.lang="en";
 for(const e of document.querySelectorAll("[aria-label]"))if(LTX[e.getAttribute("aria-label")])e.setAttribute("aria-label",LTX[e.getAttribute("aria-label")]);
-for(const id of ["lbG","sh"]){const e=document.getElementById(id);if(e&&LTX[e.textContent.trim()])e.textContent=LTX[e.textContent.trim()]}
+for(const id of ["lbG","lbS","sh"]){const e=document.getElementById(id);if(e&&LTX[e.textContent.trim()])e.textContent=LTX[e.textContent.trim()]}
 document.querySelector("#inf .iw").innerHTML=`<h2 id="infT">Cooling Towers Archive</h2>
 <p class="lead">An archive of decommissioned cooling towers: abandoned, awaiting demolition, being demolished or converted. <span id="infN"></span></p>
 <section><h3>Project</h3><p>The archive is part of Stefano Usai's master's thesis in architecture (2026). <span class="ph">[description of the thesis project to be completed]</span></p></section>
@@ -609,7 +610,7 @@ function lbImg(d){const el=$("lbI"),u=`img/${d[0]}.jpg`,e=pre(d),t=++imTok;el.st
   const g=cur>=NB,a=g?NB:0,L=g?D.length-NB:NB;setTimeout(()=>{for(const k of[1,-1,2])pre(D[a+(((cur+k-a)%L)+L)%L])},120)}
 function open(i){const g=lb.classList.contains("open")?cur>=NB:((i+D.length)%D.length)>=NB,a=g?NB:0,L=g?D.length-NB:NB;cur=a+(((i-a)%L)+L)%L;const d=D[cur];lb.scrollTop=0;$("lbI").alt=d[1];$("lbN").textContent=lab(cur);$("lbT").textContent=d[1];
 $("lbD").innerHTML=[[tr("Paese"),esc(tr(d[2]))],[tr("Torri"),esc(d[3])],[tr("Altezza"),esc(d[4])],[tr("Stato"),`<span class="sq" style="background:${C[d[5]]}"></span>&nbsp; ${esc(tr(d[5]))}`],...((d[11]&&d[11].rows)||[]).map(([k,v])=>[esc(k),esc(v)])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
-$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?tr("Fonti")+": "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(LEN?t.replace(/\b(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/gi,m=>["January","February","March","April","May","June","July","August","September","October","November","December"]["gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(" ").indexOf(m.toLowerCase())]):t)}</a>`).join(" · ")+" · "+tr("verifica del")+" "+((d[11]&&d[11].ver)||trd("4 dicembre 2026")):tr("Fonti da aggiungere");$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");lb.scrollTop=0;lbImg(d);history.replaceState(history.state,"","#"+d[0]);$("lbX").focus()}
+$("lbP").textContent=d[6];$("lbW").textContent=d[9]||"";$("lbF").innerHTML=(d[10]&&d[10].length)?tr("Fonti")+": "+d[10].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(LEN?t.replace(/\b(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/gi,m=>["January","February","March","April","May","June","July","August","September","October","November","December"]["gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(" ").indexOf(m.toLowerCase())]):t)}</a>`).join(" · ")+" · "+tr("verifica del")+" "+((d[11]&&d[11].ver)||trd("4 dicembre 2026")):tr("Fonti da aggiungere");$("lbS").hidden=d[0]!=="perry";$("lbG").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(d[7]);if(!lb.classList.contains("open"))history.pushState({...HS(),lb:1},"");lb.classList.add("open");lb.scrollTop=0;lbImg(d);history.replaceState(history.state,"","#"+d[0]);$("lbX").focus()}
 const close=()=>{if(HS().lb)history.back();else{lb.classList.remove("open");history.replaceState(history.state,"",location.pathname)}};
 /* pagina Info: progetto, metodo, crediti, colophon; ha un suo indirizzo (#info) */
 const inf=$("inf");
