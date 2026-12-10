@@ -554,8 +554,10 @@ const HS=()=>history.state||{};
 $("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;let v=b.dataset.s;if(b.closest(".sec")&&v===f)v="Tutte";
 if(v==="__atl"){if(f!=="__atl")history.pushState({atl:1},"")}else if(HS().atl)history.replaceState({},"");setMode(v)});
 
-/* coordinate dei siti [lon, lat] (10 dicembre 2026: dal foglio v2 dove coincidono con il sito; Orlando e Zhengzhou invariate) */
-const LLG={"satsop":[-123.468,46.961],"santa-barbara":[11.478,43.564],"willington":[-1.54,52.851],"charleroi":[4.383,50.406],"ratcliffe":[-1.255,52.867],"inota":[18.176,47.186],"rancho-seco":[-121.12,38.344],"bellefonte":[-85.93,34.709],"tmi2":[-76.725,40.153],"zhengzhou":[113.55,34.8],"bathinda":[74.922,30.234],"vilvoorde":[4.432,50.935],"pietrafitta":[12.165,42.991],"west-burton":[-0.809,53.362],"fiddlers-ferry":[-2.686,53.372],"heyden":[8.999,52.382],"melnik":[14.418,50.416],"erevan":[44.497,40.129],"azomures":[24.499,46.516],"grozavesti":[26.06,44.443],"zimmer":[-84.229,38.866],"chernobyl":[30.123,51.374],"zabrze":[18.784,50.306],"perry":[-81.143,41.801],"novaky":[18.536,48.703],"vojany":[21.976,48.554],"stendal":[12.017,52.725],"blachownia":[18.274,50.352],"pirelli-bicocca":[9.213,45.524],"venezia-heritage-tower":[12.226,45.454],"shougang":[116.144,39.91],"kalkar":[6.327,51.763],"orlando-soweto":[27.93,-26.25]};
+/* coordinate dei siti [lon, lat], 10 dicembre 2026: verificate su Global Energy Monitor o Wikipedia; Inota, Azomureș, Grozăvești, Stendal, Pirelli e VHT dal foglio v2, non confermate (vedi MAPQ) */
+const LLG={"satsop":[-123.469,46.959],"santa-barbara":[11.478,43.565],"willington":[-1.543,52.856],"charleroi":[4.384,50.403],"ratcliffe":[-1.255,52.865],"inota":[18.176,47.186],"rancho-seco":[-121.122,38.345],"bellefonte":[-85.929,34.709],"tmi2":[-76.725,40.154],"zhengzhou":[113.591,34.766],"bathinda":[74.926,30.235],"vilvoorde":[4.425,50.941],"pietrafitta":[12.2,42.995],"west-burton":[-0.811,53.361],"fiddlers-ferry":[-2.687,53.372],"heyden":[8.999,52.382],"melnik":[14.416,50.413],"erevan":[44.497,40.114],"azomures":[24.499,46.516],"grozavesti":[26.06,44.443],"zimmer":[-84.228,38.866],"chernobyl":[30.12,51.381],"zabrze":[18.786,50.325],"perry":[-81.143,41.801],"novaky":[18.533,48.699],"vojany":[21.978,48.554],"stendal":[12.017,52.725],"blachownia":[18.291,50.356],"pirelli-bicocca":[9.213,45.524],"venezia-heritage-tower":[12.226,45.454],"shougang":[116.145,39.911],"kalkar":[6.326,51.764],"orlando-soweto":[27.925,-26.254]};
+/* mappa: dove le coordinate non sono confermate da una fonte puntuale, Google Maps cerca il luogo per nome */
+const MAPQ={"inota":"Inotai Erőmű, Várpalota","azomures":"Azomureș, Târgu Mureș","grozavesti":"CET Grozăvești, București","stendal":"Industrie- und Gewerbepark Altmark, Arneburg","pirelli-bicocca":"Pirelli HQ, Viale Piero e Alberto Pirelli 25, Milano","venezia-heritage-tower":"Venezia Heritage Tower, Marghera"};
 /* atlante: globo ortografico, una torre per ogni centrale */
 const Atlas=(()=>{
 const LL=LLG;
@@ -659,7 +661,7 @@ if(d3.geoDistance(ll,ctr)<1){const[x,y]=pr(ll);g.beginPath();g.arc(x,y,10,0,7);g
 g.restore();g.beginPath();g.arc(S/2,S/2,r,0,7);g.strokeStyle="#3a3a3a";g.lineWidth=2;g.stroke()}
 function locate(d){const el=$("lbL"),ll=LLG[d[0]];if(!ll){el.hidden=true;return}el.hidden=false;
 const nf=v=>{const t=Math.abs(v).toFixed(2);return LEN?t:t.replace(".",",")},co=`≈ ${nf(ll[1])}° ${ll[1]>=0?"N":"S"} · ${nf(ll[0])}° ${ll[0]>=0?"E":(LEN?"W":"O")}`,
-gm=`https://www.google.com/maps/search/?api=1&query=${ll[1]},${ll[0]}`,R=isR(d),cn=(Atlas.EN||{})[d[2]]||d[2];
+gm="https://www.google.com/maps/search/?api=1&query="+(MAPQ[d[0]]?encodeURIComponent(MAPQ[d[0]]):ll[1]+","+ll[0]),R=isR(d),cn=(Atlas.EN||{})[d[2]]||d[2];
 el.innerHTML=`<button type="button" class="lg" aria-label="${esc(R?tr("Apri la mappa"):tr("Vedi nell'atlante"))}"><canvas width="128" height="128"></canvas></button><div><span class="lc">${co}</span>${R?"":`<a href="#" data-a="1">${tr("Nell'atlante →")}</a>`}<a href="${gm}" target="_blank" rel="noopener">${tr("Mappa →")}</a></div>`;
 const cv=el.querySelector("canvas"),go=()=>{if(R)window.open(gm,"_blank","noopener");else toAtlas(d[2])};
 el.querySelector(".lg").onclick=go;const a=el.querySelector("[data-a]");if(a)a.onclick=e=>{e.preventDefault();go()};
