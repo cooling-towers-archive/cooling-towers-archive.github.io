@@ -8,7 +8,10 @@
 <title>Cooling Towers Archive</title>
 <meta name="description" content="Archivio di torri di raffreddamento dismesse: abbandonate, in attesa di demolizione, in demolizione o riconvertite. Tesi magistrale di Stefano Usai, 2026.">
 <meta name="theme-color" content="#c8ff00">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://cooling-towers-archive.github.io/">
 <meta property="og:type" content="website">
@@ -555,7 +558,7 @@ $("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 if(v==="__atl"){if(f!=="__atl")history.pushState({atl:1},"")}else if(HS().atl)history.replaceState({},"");setMode(v)});
 
 /* coordinate dei siti [lon, lat], 10 dicembre 2026: verificate su Global Energy Monitor o Wikipedia; Inota, Azomureș, Grozăvești, Stendal, Pirelli e VHT dal foglio v2, non confermate (vedi MAPQ) */
-const LLG={"satsop":[-123.469,46.959],"santa-barbara":[11.478,43.565],"willington":[-1.543,52.856],"charleroi":[4.384,50.403],"ratcliffe":[-1.255,52.865],"inota":[18.176,47.186],"rancho-seco":[-121.122,38.345],"bellefonte":[-85.929,34.709],"tmi2":[-76.725,40.154],"zhengzhou":[113.591,34.766],"bathinda":[74.926,30.235],"vilvoorde":[4.425,50.941],"pietrafitta":[12.2,42.995],"west-burton":[-0.811,53.361],"fiddlers-ferry":[-2.687,53.372],"heyden":[8.999,52.382],"melnik":[14.416,50.413],"erevan":[44.497,40.114],"azomures":[24.499,46.516],"grozavesti":[26.06,44.443],"zimmer":[-84.228,38.866],"chernobyl":[30.12,51.381],"zabrze":[18.786,50.325],"perry":[-81.143,41.801],"novaky":[18.533,48.699],"vojany":[21.978,48.554],"stendal":[12.017,52.725],"blachownia":[18.291,50.356],"pirelli-bicocca":[9.213,45.524],"venezia-heritage-tower":[12.226,45.454],"shougang":[116.145,39.911],"kalkar":[6.326,51.764],"orlando-soweto":[27.925,-26.254]};
+const LLG={"satsop":[-123.469,46.959],"santa-barbara":[11.478,43.565],"willington":[-1.543,52.856],"charleroi":[4.381,50.395],"ratcliffe":[-1.255,52.865],"inota":[18.176,47.186],"rancho-seco":[-121.122,38.345],"bellefonte":[-85.929,34.709],"tmi2":[-76.725,40.154],"zhengzhou":[113.591,34.766],"bathinda":[74.926,30.235],"vilvoorde":[4.425,50.941],"pietrafitta":[12.2,42.995],"west-burton":[-0.811,53.361],"fiddlers-ferry":[-2.687,53.372],"heyden":[8.999,52.382],"melnik":[14.416,50.413],"erevan":[44.497,40.114],"azomures":[24.499,46.516],"grozavesti":[26.06,44.443],"zimmer":[-84.228,38.866],"chernobyl":[30.12,51.381],"zabrze":[18.786,50.325],"perry":[-81.143,41.801],"novaky":[18.533,48.699],"vojany":[21.978,48.554],"stendal":[12.017,52.725],"blachownia":[18.291,50.356],"pirelli-bicocca":[9.213,45.524],"venezia-heritage-tower":[12.226,45.454],"shougang":[116.145,39.911],"kalkar":[6.326,51.764],"orlando-soweto":[27.925,-26.254]};
 /* mappa: dove le coordinate non sono confermate da una fonte puntuale, Google Maps cerca il luogo per nome */
 const MAPQ={"inota":"Inotai Erőmű, Várpalota","azomures":"Azomureș, Târgu Mureș","grozavesti":"CET Grozăvești, București","stendal":"Industrie- und Gewerbepark Altmark, Arneburg","pirelli-bicocca":"Pirelli HQ, Viale Piero e Alberto Pirelli 25, Milano","venezia-heritage-tower":"Venezia Heritage Tower, Marghera"};
 /* atlante: globo ortografico, una torre per ogni centrale */
