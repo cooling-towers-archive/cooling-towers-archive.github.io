@@ -147,7 +147,7 @@ html,body{margin:0;background:var(--acc);color:var(--ink);font:500 16px/1.5 'neu
 .lap .a1m,.mob .a1m{display:none}
 /* versione smartphone */
 .mob .hbr{display:flex;align-items:center;gap:14px}
-.mob .hb{all:unset;cursor:pointer;width:26px;height:20px;display:flex;flex-direction:column;justify-content:space-between}
+.mob .hb{all:unset;cursor:pointer;width:26px;height:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}.mob .hb::after{content:"";position:absolute;inset:-12px -9px}
 .mob .hb i{display:block;height:2px;background:#fff;transition:transform .2s,opacity .2s}
 .mob .hb[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
 .mob .hb[aria-expanded=true] i:nth-child(2){opacity:0}
@@ -264,7 +264,13 @@ html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
 .lb .loc .lg{all:unset;flex:none;width:64px;height:64px;border-radius:50%;cursor:pointer}.lb .loc .lg:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
 .lb .loc canvas{width:64px;height:64px;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){.lb .loc .lg:hover canvas{transform:scale(1.06)}}
 .lb .loc .lc{display:block;font:400 12px/1.4 "Space Mono",monospace;color:var(--mute);margin-bottom:6px}
-.lb .loc a{display:inline-block;margin:0 16px 0 0;font-size:12px}.lb .loc a:hover{color:var(--acc)}
+.lb .loc a{display:inline-block;position:relative;margin:0 18px 0 0;font-size:12px}.lb .loc a::after,#lbG::after,#lbS::after{content:"";position:absolute;inset:-6px -4px}
+.lb .loc a,#lbG,#lbS{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:color .2s}
+#lbG,#lbS{position:relative;align-self:flex-start}
+@media (hover:hover){.lb .loc a:hover,#lbG:hover{color:var(--acc);animation:udraw .32s cubic-bezier(.2,.8,.2,1)}#lbS:hover{animation:udraw .32s cubic-bezier(.2,.8,.2,1)}}
+.lb .loc a:focus-visible,#lbG:focus-visible,#lbS:focus-visible,.lb .src a:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.lb dd{font-variant-numeric:tabular-nums}.lb p{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.lb .loc a:hover,#lbG:hover,#lbS:hover{animation:none}}
 #lbS{color:var(--acc)}#lbS:hover{color:#fff}#lbS[hidden]{display:none}#lbS:not([hidden])+#lbG{margin-top:12px}
 @media(max-width:760px){.lb{grid-template-columns:1fr;grid-template-rows:max-content max-content;align-content:start;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.lb figure{padding:60px 12px 8px;border:0;min-height:auto}.lb .tx{min-height:auto}.lb figure img{max-height:52vh}.lb .tx{padding:16px 16px 96px;overflow:visible}.lb a{margin-top:18px}.lb .ctl{position:fixed;left:0;right:0;bottom:0;justify-content:flex-end;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000 45%);z-index:2}}
 .grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");animation:gr .9s steps(4) infinite}
@@ -272,7 +278,7 @@ html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
 </style>
 <div id="ret" aria-hidden="true"><div class="rl" id="retL"></div></div>
 <div class="inf" id="inf" role="dialog" aria-modal="true" aria-labelledby="infT" hidden>
-  <button type="button" class="ix0" id="infX" aria-label="Chiudi">×</button>
+  <button type="button" class="ix0" id="infX" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
   <div class="iw">
     <h2 id="infT">Cooling Towers Archive</h2>
     <p class="lead">Un archivio di torri di raffreddamento dismesse: abbandonate, in attesa di demolizione, in demolizione o riconvertite. <span id="infN"></span></p>
@@ -292,7 +298,7 @@ html{scrollbar-color:#333 #000;scrollbar-width:thin;caret-color:var(--acc)}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Scheda della torre">
   <figure><img id="lbI" alt=""></figure>
   <div class="tx"><div class="ix" id="lbN"></div><h3 id="lbT"></h3><dl id="lbD"></dl><p id="lbP"></p><div id="lbL" class="loc" hidden></div><p id="lbW" class="wr"></p><p id="lbF" class="src"></p><a id="lbS" href="scala/" hidden>Guarda la torre in scala →</a><a id="lbG" href="#" target="_blank" rel="noopener">Altre immagini su Google →</a></div>
-  <div class="ctl"><button type="button" id="lbPv" aria-label="Precedente">←</button><button type="button" id="lbNx" aria-label="Successiva">→</button><button type="button" id="lbX" aria-label="Chiudi">×</button></div>
+  <div class="ctl"><button type="button" id="lbPv" aria-label="Precedente"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button><button type="button" id="lbNx" aria-label="Successiva"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button type="button" id="lbX" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 
